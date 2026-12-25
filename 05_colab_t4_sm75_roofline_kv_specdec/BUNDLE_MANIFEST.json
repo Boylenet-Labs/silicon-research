@@ -1,0 +1,110 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-05-CLOUD-T4-SM75-ROOFLINE-KV-SPECDEC",
+  "title": "Cloud Tesla T4 (SM75) Hardware Roofline, Unfused Single-K Dequantization Tax & Speculative Decoding Observed Gamma=5 Optimum",
+  "generated_utc": "2026-12-25T07:25:00Z",
+  "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPT",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero account IDs or credit balances, zero raw or reversible hardware serials, zero secrets."
+  },
+  "hardware_and_software": {
+    "gpu": "NVIDIA Tesla T4 (Turing SM 7.5, 40 SMs, 14,912.7 MiB usable VRAM, 70.00 W static board TDP power.limit queried via nvidia-smi without live power-cap saturation polling in this bundle, 1590 MHz max graphics / 5001 MHz max memory)",
+    "driver": "580.82.07",
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "python": "3.13.18",
+    "provenance": "MEASURED_CLOUD_COLAB_HARDWARE"
+  },
+  "raw_receipts": [
+    {
+      "filename": "receipt_colab_t4_sm75.json",
+      "bundled_path": "receipts/receipt_colab_t4_sm75.json",
+      "bytes": 6528,
+      "sha256": "60ea386ebbdc32c748871a9909f711bbd9813f9f763a90dec3f45cf45dbc0977",
+      "original_private_archive_sha256": "60ea386ebbdc32c748871a9909f711bbd9813f9f763a90dec3f45cf45dbc0977",
+      "embedded_receipt_sha256": "72538839669b30152882b1a244fc0a59741c3b1d9ed7d46497638ce193fb946d",
+      "redacted_fields": [],
+      "role": "cloud_t4_sm75_roofline_kv_specdec_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T06:42:23Z",
+      "receipt_schema": "boylenet.silicon.colab_gpu_benchmark.v1",
+      "notes": "Verbatim untouched hardware receipt with self-verifying canonical JSON SHA-256 digest: GDDR6 bandwidth ceiling (241.54 GB/s), FP32/FP16 GEMM roofline (36.839 TFLOPS peak / 23.898-24.441 TFLOPS sustained within 70 W static TDP envelope; live power saturation not sampled in this bundle), causal SDPA (12.208-15.895 TFLOPS), unfused INT8/INT4 single-K decode dequantization tax (sub_layers=8 timed; 32-layer sizes in JSON are K-only [536.87 MB @ S=8192] -> 1,073.74 MB combined K+V; 2.80x-6.58x slower vs FP16), and speculative gamma sweep (observed optimum gamma=5 at alpha=0.80 -> 2.353x, +0.47% over gamma=6 in single run)."
+    }
+  ],
+  "companion_benchmark": {
+    "filename": "silicon_colab_gpu_bench.py",
+    "bundled_path": "bench/silicon_colab_gpu_bench.py",
+    "bytes": 12691,
+    "sha256": "881f7f4be070184418f8bae66ac00c40ac610074bf0f098eba4a4386bdd15309",
+    "role": "deterministic_cloud_t4_benchmark_harness",
+    "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
+    "notes": "Self-contained PyTorch CUDA benchmark script that produced receipts/receipt_colab_t4_sm75.json (comments/docstrings clarified for single-K tensor, sub_layers=8 timing, and alpha=(0.70,0.80,0.88), and ruff-formatted post-capture with zero algorithmic or measurement changes)."
+  },
+  "headline_verified_metrics": {
+    "memory_bandwidth_peak_gbps": 241.54,
+    "fp16_gemm_peak_tflops_1024": 36.839,
+    "fp16_gemm_sustained_tflops_8192": 24.441,
+    "fp32_gemm_peak_tflops_1024": 6.275,
+    "skinny_decode_plateau_ms_m1_to_m32": [
+      0.1497,
+      0.1484,
+      0.1339
+    ],
+    "sdpa_causal_peak_tflops_s1024": 15.895,
+    "kv_quant_unfused_dequant_tax_s4096": {
+      "timed_sub_layers": 8,
+      "k_only_32layer_fp16_mb": 268.44,
+      "combined_kv_32layer_fp16_mb": 536.87,
+      "fp16_ms": 0.67,
+      "int8_deq_ms": 1.8733,
+      "int8_slowdown_x": 2.8,
+      "int8_vram_savings_pct": 49.22,
+      "int8_logit_rmse": 0.07379,
+      "int4_deq_ms": 4.2079,
+      "int4_slowdown_x": 6.28,
+      "int4_vram_savings_pct": 71.88,
+      "int4_logit_rmse": 1.10553
+    },
+    "kv_quant_unfused_dequant_tax_s8192": {
+      "timed_sub_layers": 8,
+      "k_only_32layer_fp16_mb": 536.87,
+      "combined_kv_32layer_fp16_mb": 1073.74,
+      "fp16_ms": 1.2859,
+      "int8_deq_ms": 3.9717,
+      "int8_slowdown_x": 3.09,
+      "int8_vram_savings_pct": 49.22,
+      "int8_logit_rmse": 0.07201,
+      "int4_deq_ms": 8.4574,
+      "int4_slowdown_x": 6.58,
+      "int4_vram_savings_pct": 71.88,
+      "int4_logit_rmse": 1.08034
+    },
+    "speculative_decoding_optima": {
+      "t_target_1_ms": 0.1484,
+      "t_draft_1_ms": 0.0166,
+      "alpha_70_optimal": {
+        "gamma_star": 4,
+        "speedup_x": 1.906,
+        "verify_overhead_ratio": 1.008
+      },
+      "alpha_80_optimal": {
+        "gamma_star": 5,
+        "speedup_x": 2.353,
+        "verify_overhead_ratio": 1.009
+      },
+      "alpha_88_optimal": {
+        "gamma_star": 8,
+        "speedup_x": 2.974,
+        "verify_overhead_ratio": 1.021
+      }
+    }
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_PAPER_SECTION.md"
+  ]
+}

@@ -1,0 +1,145 @@
+# Boylenet Labs — Public Research & Engineering Synthesis Inventory
+
+> **Classification:** `PUBLIC_SYNTHESIS_INVENTORY` (`Apache-2.0`)  
+> **Compiled (UTC):** `2026-12-25`  
+> **Scope & Anonymization:** OPSEC-scrubbed public synthesis of Boylenet Labs silicon, systems, and kernel engineering research streams. All private RFC1918 LAN addresses, partial host octets, local filesystem paths, personal names/handles, raw or reversible hardware service tags, private account balances, facility electrical circuit details, and internal governance trails have been removed. All measured scientific metrics, hardware architecture names (Tesla T4 SM75, RTX 2080 Ti SM75, Arrow Lake-S, Intel Xeon 8164, NUT USB HID), parity results, and non-confirmed/disconfirmed outcomes are preserved intact.
+
+---
+
+## 1. Executive Summary & Public Research Bundle Crosswalk
+
+This inventory maps the Boylenet Labs research portfolio and indexes the **six self-contained public reproducibility bundles** distributed in this repository (five evidence-backed hardware/kernel/cloud bundles + one preserved non-confirmed/disconfirmed-claim bundle):
+
+| Bundle | Directory | Claim Status | Bundled Artifacts | Focus Area |
+|---|---|---|---|---|
+| **Bundle 01** | [`01_turing_flash_attention_sm75/`](./01_turing_flash_attention_sm75/) | `EVIDENCE_BACKED` *(with explicit loss cases & thermal correction `10.89× -> 6.432×`)* | `5` JSON receipts | Turing `sm_75` FlashAttention 4-arm attribution (`RTX 2080 Ti` & `Tesla T4`) |
+| **Bundle 02** | [`02_arrow_lake_triad_openvino_bugs/`](./02_arrow_lake_triad_openvino_bugs/) | `EVIDENCE_BACKED` *(short-window `3×32 s` + OpenVINO `#40411` & `MatMulInteger` NaN; cross-ref Bundle 04)* | `4` JSON receipts + `1` `.py` repro | Arrow Lake-S CPU + Arc Vulkan + NPU `3720` Triad & OpenVINO `2026.4.1` bugs |
+| **Bundle 03** | [`03_usbc_blest_v2_mptcp_livelock/`](./03_usbc_blest_v2_mptcp_livelock/) | `EVIDENCE_BACKED` *(physical `24/24` zero-stall + separated synthetic `netns`; `1000Mb/s` `ethtool` correction)* | `5` JSON receipts | Ubuntu `7.0.0-48` MPTCP `__mptcp_add_backlog()` livelock & `usbc_blest_v2` |
+| **Bundle 04** | [`04_disconfirmed_triad_soak30/`](./04_disconfirmed_triad_soak30/) | **`QUALIFIED_OR_NOT_SUPPORTED`** *(`H_D5_1` `>=2.70×` not confirmed over 30-min `PL1=45 W` soak; Erratum R1)* | `3` JSON receipts + `3` 1 Hz JSONLs | 3-node Arrow Lake Triad 30-minute soak & formal Erratum R1 forensics |
+| **Bundle 05** | [`05_colab_t4_sm75_roofline_kv_specdec/`](./05_colab_t4_sm75_roofline_kv_specdec/) | `MEASURED_CLOUD_HARDWARE` *(self-verifying SHA-256 receipt + harness)* | `1` JSON receipt + `1` `.py` bench | Cloud Tesla T4 (`sm_75`) roofline, unfused single-K dequant tax & observed `gamma=5` optimum |
+| **Bundle 06** | [`06_colab_t4_triton_int4_splitk_energy/`](./06_colab_t4_triton_int4_splitk_energy/) | `MEASURED_CLOUD_HARDWARE` *(3 self-verifying SHA-256 receipts + 3 Triton/PyTorch harnesses)* | `3` JSON receipts + `3` `.py` benches | Cloud Tesla T4 (`sm_75`) fused Triton INT8/INT4 `65K` crossover, Split-K GQA `15.47×` & `-80.7%` board mJ/tok |
+
+---
+
+## 2. Research Paper Portfolio & Retraction Discipline
+
+### 2.1 Active Research Tracks (Offline Designs & Staged Studies)
+
+| Track | Title / Focus | Experimental Design Scope | Methodological Status & Open Requirements |
+|---|---|---|---|
+| **Paper 1** | *Prefill–Decode Disaggregation & Heterogeneous Fabric (`C1–C6`)* | `C1` logical P/D role-reversal matrix (`144` runs; physical GPU slot swap decoupled to a later swap phase), `C2a/C2b` transport ablation (`25GbE` RoCEv2 / USB-C), `C3` prefix-reuse crossover, `C4–C6` asymmetric P:D & external engine parity (`vLLM`/`SGLang`/`llama.cpp`). Core tier = `812` runs (`716` recommended alt); expanded = `1,684` runs. | Offline preregistration, Williams crossover design, planner, and discrete-event simulator replications (`DistServe` `315/315` SimPy & `SplitwiseSim` `72/72` DES — strictly `SIMULATOR_ONLY`). Silicon causality remains `NON_IDENTIFIABLE` without physical slot swap. |
+| **Paper 2** | *Hybrid GPU + DDR4 MoE Offloading & ISA Effects (`T3-1..T3-4`)* | `T3-1` baseline diagnostic & token-14 logit-margin parity lock; `T3-2` hybrid MoE matrix (`3` models × `4` VRAM × `x16/x8` × NUMA); `T3-3` bare-metal **Intel Xeon 8164** AVX2 vs. AVX-512 causal proof (`perf` + `MSR_IA32_APERF`/`MPERF`); `T3-4` optional cloud Ice Lake / Sapphire Rapids validation. | Offline `moe_trace_simulator.py` and experimental protocol archived; speculative `101.75 tok/s` MoE projection explicitly excluded from confirmatory claims. |
+| **Paper 3** | *Passive-GPU Thermal Identifiability & Multi-Boundary Energy Accounting (`T2-1..T2-4`)* | `T2-1` `>=900 s` multi-step thermal excitation identifiability (`κ(J_rel) < 100`); `T2-2` passive Tesla T4 (`gpu-worker-02`) `<=78°C` duty-cycle sweep; `T2-3` tight `B1–B4` energy instrumentation (`CLOCK_MONOTONIC_RAW` `energy_uj` wraparound bracketer, fan-PWM audit); `T2-4` cooldown-paced rematch (following earlier `88°C` / `85°C` thermal aborts). | Offline `energy_boundary_science.py` and `thermal_identifiability.py` archived. Prior informal `$15` baffle (`CF7`) and `+52.43%` headline explicitly **WITHDRAWN**. |
+| **Paper 4** | *Hardware-Aware Performance per Watt Across Heterogeneous Enterprise and Consumer Systems* | Disjoint namespace with zero overlap from Papers 1–3; preregistered `2³` factorial (`T` policy × `P` placement × `K` kernel) within an eligible cohort; confidence interval is the sole confirmatory claim; null/negative results (`H2, H3, H7, H8`) retained as primary findings. | Design baseline only. Blocked on per-host calibrated AC wall-meter ground truth (`D10`): on-package RAPL (`pkg`/`psys`) and statistical covariance models generate hypotheses only and cannot substitute for calibrated disjoint AC metering. |
+
+### 2.2 Consolidated Monograph (`PUB05 R4`) & Retraction Integrity
+- **Artifact Reproducibility:** The consolidated internal monograph (`PUB05 R4`) pairs a standalone `40`-file `executable_artifact/` (`39/39` `SHA256SUMS.txt` verified, deterministic CPU replay across `19` outputs, `14/14` isolated tests passing with host home directory hidden).
+- **Retraction Integrity:** `PUB05 R4` formally withdraws **`14` unsupported or superseded claims** from earlier drafts; older ledgers that predate `R4` reconciliation must not be cited without applying those retractions.
+
+---
+
+## 3. Upstream Open-Source Engineering Queue (`20` Tracked Items)
+
+Summary of tracked upstream open-source bug fixes, patches, and validation reports across systems libraries, kernel subsystems, and inference runtimes:
+
+| Category | ID | Upstream Target | Status | Technical Summary & Remaining Gate |
+|---|---|---|---|---|
+| **Validation** | `VAL-U3-01` | `OpenMathLib/OpenBLAS#6375` | `POSTED` | `12/12` fork repro passed; CI `115/115` green (do not duplicate). |
+| **Patch** | `PATCH-U1-02` | `open-mpi/hwloc#845` (cgroup v2 `/../` escape) | `STAGED` | `9/9` cgroup tests pass; awaits maintainer review + DCO `Signed-off-by`. |
+| **Patch** | `PATCH-U4-01` | `OpenMathLib/OpenBLAS#6302` (OpenMP `zgemm3m`/`cgemm3m` hang) | `STAGED` | `60/60` pass; awaits maintainer review and test/contributor decision. |
+| **Patch** | `PATCH-U1-01` | `networkupstools/nut#3955` (reset `upsd` globals) | `DEFERRED` | Needs `make distcheck-light`, `NEWS.adoc`, and upstream maintainer engagement. |
+| **Patch** | `PATCH-U1-03` | `open-mpi/hwloc#847` (`--cpukinds-legend`) | `BATCH_2` | Larger GUI diff (`+97/-6`), sequenced after `#845`. |
+| **Patch** | `PATCH-U1-04` | `numactl/numactl#293` follow-up refactor | `SUPERSEDED` | `#293` landed; upstream maintainer confirmed existing copy is acceptable. |
+| **Patch** | `PATCH-U1-05` | `esnet/iperf#2122` (flush pending interval) | `DEFERRED` | Needs rebuild/retest on latest HEAD (`21b735e9`). |
+| **Patch** | `PATCH-U1-06` | `esnet/iperf#2123` (per-stream `stats_lock`) | `BATCH_2` | Coordinate ordering with `#2124` and `#2120`. |
+| **Patch** | `PATCH-U1-07` | `esnet/iperf#2124` (UDP byte/packet accounting) | `BATCH_2` | Stacked on `#2123`. |
+| **Patch** | `PATCH-U1-08` | `openucx/ucx#12307` (UD `max_sge` negotiation) | `NEEDS_BUILD` | Blocked locally by absent `libibverbs-dev` headers. |
+| **Patch** | `PATCH-U2-01` | `OpenMathLib/OpenBLAS#6261` (tall-skinny SYRK) | `DEFERRED` | Known `DSWITCH_RATIO` defect + upstream drift in `setparam-ref.c`/`param.h`. |
+| **Patch** | `PATCH-U2-02` | `networkupstools/nut#3931` (monotonic clock guard) | `NEEDS_BUILD` | Re-check vs. `#3708`; blocked locally by absent `libusb-1.0-dev` headers. |
+| **Validation** | `VAL-U3-02` | `OpenMathLib/OpenBLAS#6373` (validation comment) | `BATCH_2` | Live CI count `116/116`; paced behind `VAL-U3-01`. |
+| **Validation** | `VAL-U3-03` | `esnet/iperf#2144` (validation comment) | `DEFERRED` | CI `9/9` green; awaiting upstream review activity. |
+| **Validation** | `VAL-U3-04` | `esnet/iperf#2125` (validation comment) | `BATCH_2` | Paced at 1 comment per repository. |
+| **Patch** | `PATCH-U4-02` | `esnet/iperf#2120` (UDP stats data races) | `NEEDS_REBASE` | Conflicts with `#2123` and `#2124`. |
+| **Patch** | `PATCH-U4-03` | `open-mpi/hwloc#762` (CPU-less NUMA placement) | `BATCH_2` | Sequenced behind `#845`. |
+| **Patch** | `PATCH-U4-04` | `multipath-tcp/mptcp_net-next#626` (atomic RCU reads) | `DEFERRED` | Already assigned upstream; mailing-list workflow. |
+| **Patch** | `PATCH-U4-05` | `gregkh/usb` (`usb-next`) `BZ-222348` `0001` | `KERNEL_SERIES` | Mailing-list submission; requires DCO `Signed-off-by` + `KASAN`/`KCSAN`. |
+| **Patch** | `PATCH-U4-06` | `gregkh/usb` (`usb-next`) `xhci-dbc` `max_burst` `0002` | `KERNEL_SERIES` | Stacked on `0001`; same kernel mailing-list gates. |
+
+*Previously Landed / Adjacent Status:* `4` upstream PRs merged (`numactl#293/#294`, `hwloc#887/#888`); `xbyak#282` closed cleanly; `openvinotoolkit/openvino` `MatMulInteger int32->f16` bug report & compact 67-line standalone reproducer are documented in **Bundle 02**.
+
+---
+
+## 4. Offline Systems Synthesis (`E1–E8` — Zero Speculative Watt Credit)
+
+Our offline systems synthesis (`Project SILICON v3.2`, `105/105` offline unit tests) enforces a **zero-speculative-credit invariant**: every efficiency mechanism remains a hypothesis (`HYP`) with `0 W` claimed credit until validated under calibrated disjoint AC wall metering (`>=24` independent pairs, UCB gross AC `J/unit <= 0.85`, LCB throughput `>= 1.00`, separate marginal-Joule veto `<= 0`):
+
+| ID | Workstream | Adjudicated Direction | Key Verified Findings & Constraints |
+|---|---|---|---|
+| **`E1`** | NPU embedding/rerank path (`[1,4,8,16]×256` static batching) | Fix adapters offline; gate batching behind parity | Defer batching behind `cos >= 0.9999` vs. `B=1` parity gate (motivated by `openvino#40411` in Bundle 02). |
+| **`E2`** | GPU gateway slot & thermal admission controller | Highest priority (offline replay) | Fixes `% 4` slot-ID hash mismatch on 2-slot layouts, whole-RPC-graph worst-peer thermal veto, and fail-closed stale telemetry handling. |
+| **`E3`** | Tesla T4 phase-aware dynamic power control | Retired absent telemetry census | Prefill and decode coexist under continuous batching and conflict with fixed thermal-safety power ceilings (`60 W` re-assertion). |
+| **`E4`** | Compact desktop energy policy & idle residency | Re-scoped to future hardware | Simulated `45 W` all-core capping loses `17.8%` throughput; `65/90 W` cuts simulated p95 temp `97.7 -> 85.7°C` for `-0.5%`, clearing only `0.172` of outlier draws below `85°C`. Deep PC8 residency hunt retired. |
+| **`E5`** | Workload placement (`E5a`) & `sched_ext` prototype (`E5b`) | `E5a` placement labels; `E5b` replay-only | `E5a`: prefer Arrow Lake SFF nodes over compact legacy nodes and exclude permanently thermal-throttled (`800 MHz` PROCHOT) units. `E5b`: custom `sched_ext` prototype (`1,209` LOC) sets `SCX_OPS_ENQ_LAST` only (`SCX_OPS_SWITCH_PARTIAL` absent) and must isolate routing daemons (`ospfd`/`bfdd`/`zebra*`) before any live test. |
+| **`E6`** | Shadow fleet telemetry validation | Shadow-only (`0 W` credit) | Emits read-only comparison records with zero live actuators. |
+| **`E7`** | Self-load admission gate & telemetry source separation | Offline fixtures | Keeps Redfish, textfile, and consumed power telemetry strictly separated rather than conflating uncalibrated rails. |
+| **`E8`** | Read-only censuses & meter planning | Offline/RO planning only | Statistical covariance models (NNLS) produce wiring hypotheses and metering plans only — never ground-truth AC validation. |
+
+*Explicitly Retired Claims:* Unvalidated power-capping ("cap power and go equal/faster"), `<50 ms` load-shed targets when telemetry polling is `10–15 s`, disabling ECC or switching to unverified open kernel modules for power savings, and counting scenario board-boundary deltas (`20 W/card`) as verified causal AC savings.
+
+---
+
+## 5. Historical Turing `SM75` Claim Audit (`v2.0` Claims Returned `FOUND NONE`)
+
+A bounded forensic audit across historical internal logs and benchmark summaries established that **five previously circulated informal `v2.0` Turing `sm_75` speedup claims could not be matched to any raw receipt (`FOUND NONE`)** (`41` non-null FA speedup fields across `42` rows + `20` QSA fields across `20` rows; positive controls confirmed `1.90×`, `1.36×`, `12.25×`, `12.29×`):
+
+| Historical Informal Claim | Raw Receipt Match | Forensic Audit Finding / Positive Control |
+|---|---|---|
+| `T4 attention S4096 3.40×` | **`FOUND NONE`** | Benchmark table `B1 D128 causal` gives `1.90×` vs. efficient SDPA (`32.67×` vs. MATH, `1.062×` vs. upstream); `D256` legacy row `15.43×`. |
+| `Sparse-QSA 2048 7.54×` | **`FOUND NONE`** | Row `tq2048` actually ran `seq_len=16384` (`12.25×` vs. Triton); zero `seq_len=2048` rows exist among 20 rows. |
+| `Sparse-QSA 4096 6.71×` | **`FOUND NONE`** | Table gives T4 `D256` 75%-sparse `12.29×` FP16 / `13.91×` K8V5 (error `null`) vs. Triton; `52.12×` is dense `S1024`. |
+| `FlashInfer FP8 KV 5.41×` | **`FOUND NONE`** | FlashInfer `E5M2` **FAILED** on both Turing devices (`5.41` in an unrelated row was Gemma Vulkan `tok/s`). |
+| `RTX 2080 Ti attention S4096 3.60×` | **`FOUND NONE`** | Kernel `B1 D128 causal` gives `1.36×` vs. efficient SDPA (`1.032×` vs. upstream); E2E `Qwen3-1.7B` `S=4096` `C/A_sdpa` (vs. `MATH` fallback) in Bundle 01 is **`3.6082×`** (`1.0611×` vs. `A_sdpa_eff`) — classic denominator conflation. |
+
+**Resolution in This Release:** Rather than repeating unverified historical summaries, **Bundle 01** ships the exact 4-arm Turing FlashAttention receipts (with thermal purity correction `10.89× -> 6.432×`), **Bundle 05** adds a self-verifying cloud Tesla T4 (`sm_75`) roofline receipt characterizing GDDR6 bandwidth (`241.54 GB/s`), unfused single-K dequantization tax (`2.80×–6.58×`), and speculative decoding observed optimum (`gamma = 5` at `alpha = 0.80` -> `2.353×`), and **Bundle 06** closes the loop with three verbatim cloud T4 Triton `3.8.0` receipts demonstrating fused INT8 (`257.76 GB/s`), Packed-INT4 `65K` crossover (`1.181×` vs INT8, `590.90 GB/s` FP16-equiv), full K+V Split-K GQA FlashDecoding (`15.467×`), and `-80.72%` live GPU board energy (`41.59` vs `215.71 mJ/layer-call`).
+
+---
+
+## 6. NUT USB HID Power Telemetry & Upstream Bug Triage
+
+Experience instrumenting multi-UPS lab telemetry with **NUT (`2.8.4`)** over **USB HID** surfaced two distinct upstream driver/protocol failure modes worth documenting for systems researchers:
+
+1. **Direct-Wattage vs. Load-Percentage Telemetry Asymmetry:** Across heterogeneous USB HID UPS units, only a subset exposes direct `realpower` (watts), while others expose only percentage load and nominal VA/watt rating, and some units lack USB telemetry ports altogether. Mixing uncalibrated percentage estimates with direct wattage counters breaks host-level energy attribution.
+2. **Quarantined USB HID Driver Anomalies (Tracked Upstream):**
+   - **Sentinel Runtime & `2.2 V` LP64 Scaling Anomaly (`networkupstools/nut#3556`):** One USB HID UPS unit reported a sentinel runtime (`125,040 s`) and `2.2 V` LP64 scaling bug, requiring quarantine from automated safety loops until raw own-unit USB HID report descriptors are captured and verified.
+   - **22-Character Serial Truncation (`networkupstools/nut#3857`):** Upstream `2.8.5+` fixed-size `static char buf[20]` serial buffer truncation can silently clip 22-character USB HID serial strings, causing USB re-enumeration drift when pinning multiple UPS units by serial.
+
+---
+
+## 7. Cloud GPU Benchmarking & Settlement-Lag Caveats
+
+Direct cloud GPU measurement (**Bundles 05 & 06**: measured cloud NVIDIA Tesla T4 `sm_75`, CUDA `13.0`, PyTorch `2.14.1+cu130`, Triton `3.8.0`) validates local Turing findings on independent cloud hardware while exposing operational measurement caveats for cloud-billing telemetry:
+
+- **Compute-Unit Settlement Lag:** Short-window CLI queries (`~20 s` post-session) can underreport cloud compute-unit consumption by `~70%` (`0.3425` delta vs. `1.1499` settled units on higher-tier accelerators) before asynchronous settlement completes.
+- **Stale Telemetry Fail-Closed Rule:** Local lease watchdogs and CLI accounting caches with short TTLs (`300 s`) must fail closed rather than assume zero spend when telemetry lags.
+
+---
+
+## 8. Sandboxed Offline Validation & Database Recovery Lessons
+
+Independent offline validation and database restore rehearsals established two transferable engineering invariants:
+
+1. **Mandatory `bwrap` Isolation on Mirrored-Network WSL2 Hosts:** On WSL2 systems configured with `networkingMode=mirrored` and `hostAddressLoopback=true` that retain ambient user SSH/cloud credentials under the host home and mounted Windows filesystem, **bare `env -i` and bare `unshare -rn` are insufficient** for hermetic artifact replay. Every offline validation run should execute inside:
+   ```bash
+   bwrap --unshare-all --unshare-net --die-with-parent --new-session --clearenv ...
+   ```
+   (`bwrap 0.11.1` isolates user home, host filesystem mounts, resolver files, and `WSL_INTEROP`, returning `ENETUNREACH (101)` on outbound network attempts.)
+2. **SQLite `PRAGMA integrity_check` Blind Spot:** Online read-only SQLite backups verified `4/4` restore parity (`PRAGMA integrity_check = ['ok']`, `0` FK violations), yet a pre-existing FTS5 index row-count drift (`13` vs. `10`) went undetected by both `PRAGMA integrity_check` and standard FTS5 integrity checks — demonstrating that database-level restore checks do not guarantee application-level index parity.
+
+---
+
+## 9. Open Methodological & Instrumentation Gaps
+
+1. **Per-Host Calibrated AC Wall Metering (`D10`):** On-package Intel RAPL (`pkg`/`psys`) and coarse UPS load percentages cannot substitute for calibrated per-host AC wall meters in publication-grade energy efficiency claims (applies to Bundles 02 and 04 and Paper 4).
+2. **Phase-Aligned Steady-State Baselines:** As proven by Bundle 04 (`QUALIFIED_OR_NOT_SUPPORTED`), comparing a steady-state `45 W` `PL1` multi-node soak against a `58 W` turbo-carryover 1-node baseline conflates horizontal scaling with Intel's short-vs-long `PL1` power trajectory.
+3. **Unlicensed Third-Party Upstream Code:** Bundle 01 omits patched CUDA extension source/binaries because upstream `ssiu/flash-attention-turing` lacks a `LICENSE` file.
+4. **Offline Build Header Coverage:** Upstream patches for `openucx/ucx` (`libibverbs-dev`) and `networkupstools/nut` (`libusb-1.0-dev`) require dedicated build containers with full development headers before submission.

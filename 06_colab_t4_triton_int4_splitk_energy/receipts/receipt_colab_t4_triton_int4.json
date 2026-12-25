@@ -1,0 +1,93 @@
+{
+  "environment": {
+    "compute_capability": "7.5",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4",
+    "python": "3.13.18",
+    "sm_count": 40,
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "vram_mib": 14912.7
+  },
+  "int4_vs_int8_vs_fp16_sweep": [
+    {
+      "bh": 32,
+      "fp16_ms": 0.664,
+      "i4_fp16_equiv_gbps": 247.18,
+      "i4_physical_gbps": 71.45,
+      "i4_rmse": 1.082,
+      "i4_vs_fp16_speedup": 4.891,
+      "i4_vs_i8_speedup": 0.544,
+      "i8_rmse": 0.07243,
+      "seq_len": 4096,
+      "triton_i4_ms": 0.1357,
+      "triton_i8_ms": 0.0738,
+      "vram_fp16_mb": 33.55,
+      "vram_i4_mb": 9.44
+    },
+    {
+      "bh": 32,
+      "fp16_ms": 1.5776,
+      "i4_fp16_equiv_gbps": 255.77,
+      "i4_physical_gbps": 73.93,
+      "i4_rmse": 1.10011,
+      "i4_vs_fp16_speedup": 6.012,
+      "i4_vs_i8_speedup": 0.532,
+      "i8_rmse": 0.07355,
+      "seq_len": 8192,
+      "triton_i4_ms": 0.2624,
+      "triton_i8_ms": 0.1395,
+      "vram_fp16_mb": 67.11,
+      "vram_i4_mb": 18.87
+    },
+    {
+      "bh": 32,
+      "fp16_ms": 2.9609,
+      "i4_fp16_equiv_gbps": 459.08,
+      "i4_physical_gbps": 132.7,
+      "i4_rmse": 1.10133,
+      "i4_vs_fp16_speedup": 10.127,
+      "i4_vs_i8_speedup": 0.923,
+      "i8_rmse": 0.0736,
+      "seq_len": 16384,
+      "triton_i4_ms": 0.2924,
+      "triton_i8_ms": 0.2697,
+      "vram_fp16_mb": 134.22,
+      "vram_i4_mb": 37.75
+    },
+    {
+      "bh": 32,
+      "fp16_ms": 3.5013,
+      "i4_fp16_equiv_gbps": 464.45,
+      "i4_physical_gbps": 134.25,
+      "i4_rmse": 1.10725,
+      "i4_vs_fp16_speedup": 6.058,
+      "i4_vs_i8_speedup": 0.923,
+      "i8_rmse": 0.07398,
+      "seq_len": 32768,
+      "triton_i4_ms": 0.578,
+      "triton_i8_ms": 0.5335,
+      "vram_fp16_mb": 268.44,
+      "vram_i4_mb": 75.5
+    },
+    {
+      "bh": 32,
+      "fp16_ms": 4.9312,
+      "i4_fp16_equiv_gbps": 590.9,
+      "i4_physical_gbps": 170.81,
+      "i4_rmse": 1.09542,
+      "i4_vs_fp16_speedup": 5.427,
+      "i4_vs_i8_speedup": 1.181,
+      "i8_rmse": 0.07309,
+      "seq_len": 65536,
+      "triton_i4_ms": 0.9086,
+      "triton_i8_ms": 1.0727,
+      "vram_fp16_mb": 536.87,
+      "vram_i4_mb": 150.99
+    }
+  ],
+  "provenance": "MEASURED_CLOUD_COLAB_HARDWARE",
+  "receipt_sha256": "34cf54d9cfd629ba9e1eac8dd9381cc94579bd378b3bbb0d607a399f60ab4da9",
+  "schema": "boylenet.silicon.colab_triton_int4_kv_benchmark.v1",
+  "timestamp_utc": "2026-12-25T06:55:29Z"
+}

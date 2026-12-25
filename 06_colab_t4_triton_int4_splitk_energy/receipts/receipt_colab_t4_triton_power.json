@@ -1,0 +1,102 @@
+{
+  "environment": {
+    "compute_capability": "7.5",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4",
+    "python": "3.13.18",
+    "sm_count": 40,
+    "torch": "2.14.1+cu130",
+    "vram_mib": 14912.7
+  },
+  "kv_fused_triton_vs_unfused": {
+    "seq_results": [
+      {
+        "bh": 64,
+        "fp16_ms": 0.2736,
+        "head_dim": 128,
+        "seq_len": 2048,
+        "triton_effective_gbps": 229.41,
+        "triton_fused_i8_ms": 0.0755,
+        "triton_rmse": 0.07318,
+        "triton_vs_fp16_speedup": 3.624,
+        "triton_vs_unfused_speedup": 17.866,
+        "unfused_i8_ms": 1.3487,
+        "unfused_rmse": 0.07321,
+        "unfused_vs_fp16_ratio": 4.929
+      },
+      {
+        "bh": 64,
+        "fp16_ms": 1.5776,
+        "head_dim": 128,
+        "seq_len": 4096,
+        "triton_effective_gbps": 251.48,
+        "triton_fused_i8_ms": 0.1377,
+        "triton_rmse": 0.07335,
+        "triton_vs_fp16_speedup": 11.46,
+        "triton_vs_unfused_speedup": 21.501,
+        "unfused_i8_ms": 2.96,
+        "unfused_rmse": 0.07339,
+        "unfused_vs_fp16_ratio": 1.876
+      },
+      {
+        "bh": 64,
+        "fp16_ms": 2.27,
+        "head_dim": 128,
+        "seq_len": 8192,
+        "triton_effective_gbps": 257.76,
+        "triton_fused_i8_ms": 0.2686,
+        "triton_rmse": 0.07318,
+        "triton_vs_fp16_speedup": 8.453,
+        "triton_vs_unfused_speedup": 14.682,
+        "unfused_i8_ms": 3.9428,
+        "unfused_rmse": 0.07323,
+        "unfused_vs_fp16_ratio": 1.737
+      },
+      {
+        "bh": 64,
+        "fp16_ms": 2.5602,
+        "head_dim": 128,
+        "seq_len": 16384,
+        "triton_effective_gbps": 256.42,
+        "triton_fused_i8_ms": 0.5398,
+        "triton_rmse": 0.07228,
+        "triton_vs_fp16_speedup": 4.742,
+        "triton_vs_unfused_speedup": 14.846,
+        "unfused_i8_ms": 8.0145,
+        "unfused_rmse": 0.07232,
+        "unfused_vs_fp16_ratio": 3.13
+      }
+    ],
+    "triton_available": true,
+    "triton_version": "3.8.0"
+  },
+  "power_and_moe_routing": {
+    "gemm_active_power_samples_w": [
+      70.49,
+      51.12,
+      69.61
+    ],
+    "gemm_mean_power_w": 63.74,
+    "gemm_sustained_tflops": 22.008,
+    "gemm_tflops_per_watt": 0.3453,
+    "idle_power_w": 68.82,
+    "moe_routing_comparison": [
+      {
+        "active_experts": 36,
+        "mean_ms": 1.2356,
+        "routing_mode": "zipf_skewed_hot4",
+        "tokens_per_sec": 103590.0
+      },
+      {
+        "active_experts": 64,
+        "mean_ms": 2.4687,
+        "routing_mode": "uniform_all64",
+        "tokens_per_sec": 51848.5
+      }
+    ]
+  },
+  "provenance": "MEASURED_CLOUD_COLAB_HARDWARE",
+  "receipt_sha256": "0140bf5f0c30f08eb12f88d8159ae1e10f151052f136595940764461e94df078",
+  "schema": "boylenet.silicon.colab_triton_power_benchmark.v1",
+  "timestamp_utc": "2026-12-25T06:53:01Z"
+}

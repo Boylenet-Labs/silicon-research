@@ -1,0 +1,680 @@
+{
+  "erratum_id": "DIV5A_LIVE_RECEIPTS_ERRATUM_R1",
+  "hardware_rerun_performed": false,
+  "in_response_to_audit": "independent_post_run_audit_erratum_r1",
+  "original_receipts_mutated": false,
+  "p1_voided_fields": {
+    "P1_1_soak_llm_bucket_undercount": {
+      "fix_applied_for_future_runs": "div5_triad_usbc/live_triad_node_worker.py now uses SoakBucketAccumulator with lock-ordered chunk-emit-time attribution (record_token_chunk) and strict reconciliation (reconcile_stream_tokens).",
+      "honest_kernel_and_completed_request_derived_estimate": {
+        "steady8_45w_buckets": {
+          "buckets": [
+            6,
+            7,
+            8,
+            9,
+            21,
+            24,
+            25,
+            26
+          ],
+          "gross_j_per_tok_eval": 11.43,
+          "gross_j_per_tok_kernel": 11.77,
+          "mean_eval_tok_per_s_completed_in_bucket": 22.4,
+          "mean_sum_kernel_eval_tok_per_s": 21.77,
+          "scaling_eval_x_vs_1node_repeats": 2.8559,
+          "scaling_kernel_x_vs_1node_repeats": 2.775
+        },
+        "summary_note": "Derived from kernel eval rates and completed-request eval counts on untouched receipt: ~2.6-2.8x scaling and ~12 J/tok gross psys, straddling the 2.70x threshold. 1.8059x was an attribution artifact, not a real LLM collapse.",
+        "unpaused12_buckets": {
+          "buckets": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            18,
+            20,
+            21,
+            24,
+            25,
+            26,
+            30
+          ],
+          "gross_j_per_tok_eval": 14.0,
+          "gross_j_per_tok_kernel": 11.49,
+          "mean_eval_tok_per_s_completed_in_bucket": 19.2,
+          "mean_sum_kernel_eval_tok_per_s": 23.39,
+          "scaling_eval_x_vs_1node_repeats": 2.4479,
+          "scaling_kernel_x_vs_1node_repeats": 2.9822
+        },
+        "whole_active_1170s_scaling_x_note": 3.3677,
+        "whole_active_1170s_win_stream_tok_per_s": 26.41
+      },
+      "root_cause": "In live_triad_node_worker.py, _on_llm_done credited chunk_ts into tok_chunk_b only after each LLM request finished. The 1 Hz emit loop often had already sealed and emitted that 60s bucket, silently dropping tokens from requests spanning bucket boundaries.",
+      "status": "VOIDED",
+      "verified_proof": {
+        "balanced_repeats_affected": false,
+        "cpu_bucket_sum_matches_win_total": {
+          "triad-node-01": true,
+          "triad-node-02": true,
+          "triad-node-03": true
+        },
+        "npu_bucket_sum_matches_win_total": {
+          "triad-node-01": true,
+          "triad-node-02": true,
+          "triad-node-03": true
+        },
+        "per_node": {
+          "triad-node-01": {
+            "bucket_sum_llm_eval_tokens": 9984,
+            "bucket_sum_llm_stream_tokens": 7313,
+            "completed_requests": 40,
+            "eval_tok_per_s_kernel": 8.26,
+            "eval_tokens_total": 10240,
+            "lost_tokens": 2899,
+            "undercount_pct": 28.39,
+            "win_stream_tokens": 10212
+          },
+          "triad-node-02": {
+            "bucket_sum_llm_eval_tokens": 10240,
+            "bucket_sum_llm_stream_tokens": 7635,
+            "completed_requests": 41,
+            "eval_tok_per_s_kernel": 8.5,
+            "eval_tokens_total": 10496,
+            "lost_tokens": 2845,
+            "undercount_pct": 27.15,
+            "win_stream_tokens": 10480
+          },
+          "triad-node-03": {
+            "bucket_sum_llm_eval_tokens": 9984,
+            "bucket_sum_llm_stream_tokens": 7261,
+            "completed_requests": 40,
+            "eval_tok_per_s_kernel": 8.27,
+            "eval_tokens_total": 10240,
+            "lost_tokens": 2951,
+            "undercount_pct": 28.9,
+            "win_stream_tokens": 10212
+          }
+        },
+        "total_bucket_sum_llm_stream_tokens": 22209,
+        "total_lost_tokens": 8695,
+        "total_undercount_pct": 28.14,
+        "total_win_stream_tokens": 30904
+      },
+      "voided_original_fields": {
+        "h_d5_1_evaluation.soak30_scaling_tok_x": 1.8059,
+        "per_bucket_voided_keys": [
+          "soak30.per_node_buckets.*[*].llm_stream_tokens",
+          "soak30.per_node_buckets.*[*].llm_tok_per_s_wall",
+          "soak30.aggregate_buckets[*].llm_tok_per_s_wall",
+          "soak30.aggregate_buckets[*].j_per_tok_gross_psys",
+          "soak30.aggregate_buckets[*].j_per_tok_inc_psys"
+        ],
+        "soak30.summary.first5_vs_last5.tok_drift_pct": 16.506,
+        "soak30.summary.first5_vs_last5.tok_first5": 13.67,
+        "soak30.summary.first5_vs_last5.tok_last5": 15.92,
+        "soak30.summary.j_per_tok_gross_psys_mean": 18.976819,
+        "soak30.summary.linear_slope_per_min.tok_per_s_per_min": 0.143125,
+        "soak30.summary.llm_tok_per_s_wall": {
+          "mean": 14.164167,
+          "student_t_95_ci": [
+            11.919352,
+            16.408981
+          ]
+        },
+        "soak30.summary.sustained_scaling_tok_x_vs_1node_repeats": 1.8059
+      }
+    },
+    "P1_2_idle_baseline_defect_and_inc_psys": {
+      "fix_applied_for_future_runs": "div5_triad_usbc/live_track5a2_triad.py now forces active=[] on idle_baseline and runs fail-closed validate_idle_baseline_phase rejecting active workers or psys_w > 60 W/node / > 150 W total.",
+      "recovered_true_idle_baseline": {
+        "balanced_repeats_j_per_sent_inc_psys_recovered": 0.3093,
+        "balanced_repeats_j_per_tok_inc_psys_recovered": 9.1719,
+        "inactive_node_count": 12,
+        "method": "Mean psys_w/pkg_w of the 12 inactive node-phase observations inside raw_repeat_phases solo (1node) arms.",
+        "pkg_w_3node_total": 32.21,
+        "prometheus_preload_ref_psys_w": 98.69,
+        "psys_w_3node_total": 98.02,
+        "psys_w_per_node_mean": 32.6717,
+        "soak_unpaused12_j_per_sent_inc_psys_recovered": 0.2761
+      },
+      "root_cause": "run_triad_24engine_sweep.py:build_soak30_schedule set active_nodes=[triad-node-01, triad-node-02, triad-node-03] on step idle_baseline, so the receipt captured a fully loaded 3-node phase (394.631 W psys, 228.042 W pkg) as idle_baseline, clamping max(0, psys - idle_psys) to 0.0 everywhere.",
+      "status": "VOIDED",
+      "voided_original_fields": {
+        "balanced_repeats.3node_j_per_sent_inc_psys": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "balanced_repeats.3node_j_per_tok_inc_psys": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "idle_baseline": {
+          "pkg_w_3node_total": 228.042,
+          "pkg_w_per_node": {
+            "triad-node-01": 77.13,
+            "triad-node-02": 74.921,
+            "triad-node-03": 75.991
+          },
+          "psys_w_3node_total": 394.631,
+          "psys_w_per_node": {
+            "triad-node-01": 131.551,
+            "triad-node-02": 131.533,
+            "triad-node-03": 131.547
+          }
+        },
+        "per_bucket_voided_keys": [
+          "soak30.aggregate_buckets[*].j_per_sent_inc_psys",
+          "soak30.aggregate_buckets[*].j_per_tok_inc_psys"
+        ],
+        "soak30.summary.j_per_sent_inc_psys_mean": 0.0,
+        "soak30.summary.j_per_tok_inc_psys_mean": 0.0
+      }
+    }
+  },
+  "p2_advisory_disclosures": [
+    {
+      "detail": {
+        "active_duty_cycle_pct": 65.0,
+        "active_s": 1170,
+        "disclosure": "Headline 2.6642x embedding scaling over 12 unpaused buckets is lifted by 4 post-pause boost buckets; steady-state 45W 8-bucket embedding scaling is 2.5692x (whole-window 30-bucket is 1.7849x).",
+        "paused_s": 630,
+        "post_pause_boost4_buckets": [
+          5,
+          18,
+          20,
+          30
+        ],
+        "post_pause_boost4_embed_sent_per_s": 662.73,
+        "post_pause_boost4_pkg_w_range": [
+          157.61,
+          163.4
+        ],
+        "scheduled_s": 1800,
+        "steady8_45w_buckets": [
+          6,
+          7,
+          8,
+          9,
+          21,
+          24,
+          25,
+          26
+        ],
+        "steady8_45w_embed_scaling_x": 2.5692,
+        "steady8_45w_embed_sent_per_s": 596.54,
+        "steady8_45w_pkg_w_range": [
+          134.98,
+          136.36
+        ],
+        "unpaused12_embed_scaling_x": 2.6642,
+        "unpaused12_embed_sent_per_s": 618.6,
+        "whole_window_30b_embed_scaling_x": 1.7849,
+        "whole_window_30b_embed_sent_per_s": 414.44
+      },
+      "id": "P2-1",
+      "receipt": "receipt_2_triad_soak30",
+      "topic": "Not a sustained uninterrupted 30-min soak"
+    },
+    {
+      "detail": {
+        "fix_applied_for_future_runs": "live_track5a2_triad.py:make_pause_event now records explicit pause_reason, pause_category, trigger_ups_pct, trigger_circuit_a_w, trigger_circuit_b_w on every pause event.",
+        "pause_events_lack_reason_field_in_raw_receipt": true,
+        "pauses": [
+          {
+            "category": "ups_load",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:32:12Z",
+            "resume_ups_pct": 83.0,
+            "trigger_reasons_from_polls": [
+              "ups_unit_b load 90.0% >= 90.0% limit"
+            ],
+            "trigger_ups_pct": 90.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 135.08,
+            "pause_start_utc": "2026-12-21T05:33:42Z",
+            "resume_ups_pct": 84.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_VIRT_POWER virt-host-02 (fail-closed)"
+            ],
+            "trigger_ups_pct": 80.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:41:43Z",
+            "resume_ups_pct": 85.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_VIRT_POWER virt-host-01 (fail-closed)",
+              "MISSING_VIRT_POWER virt-host-02 (fail-closed)"
+            ],
+            "trigger_ups_pct": 84.0
+          },
+          {
+            "category": "ups_load",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:43:58Z",
+            "resume_ups_pct": 85.0,
+            "trigger_reasons_from_polls": [
+              "ups_unit_b load 91.0% >= 90.0% limit"
+            ],
+            "trigger_ups_pct": 91.0
+          },
+          {
+            "category": "ups_load",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:45:28Z",
+            "resume_ups_pct": 87.0,
+            "trigger_reasons_from_polls": [
+              "ups_unit_b load 90.0% >= 90.0% limit"
+            ],
+            "trigger_ups_pct": 90.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 90.05,
+            "pause_start_utc": "2026-12-21T05:47:28Z",
+            "resume_ups_pct": 87.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_VIRT_POWER virt-host-02 (fail-closed)"
+            ],
+            "trigger_ups_pct": 86.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:50:13Z",
+            "resume_ups_pct": 85.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_NODE_PSYS nut-monitor-01 (fail-closed)"
+            ],
+            "trigger_ups_pct": 89.0
+          },
+          {
+            "category": "ups_load",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:53:58Z",
+            "resume_ups_pct": 83.0,
+            "trigger_reasons_from_polls": [
+              "ups_unit_b load 91.0% >= 90.0% limit"
+            ],
+            "trigger_ups_pct": 91.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T05:58:13Z",
+            "resume_ups_pct": 84.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_VIRT_POWER virt-host-01 (fail-closed)",
+              "MISSING_VIRT_POWER virt-host-02 (fail-closed)"
+            ],
+            "trigger_ups_pct": 84.0
+          },
+          {
+            "category": "ups_load",
+            "pause_duration_s": 45.04,
+            "pause_start_utc": "2026-12-21T05:59:13Z",
+            "resume_ups_pct": 81.0,
+            "trigger_reasons_from_polls": [
+              "ups_unit_b load 96.0% >= 90.0% limit"
+            ],
+            "trigger_ups_pct": 96.0
+          },
+          {
+            "category": "missing_telemetry",
+            "pause_duration_s": 45.03,
+            "pause_start_utc": "2026-12-21T06:00:14Z",
+            "resume_ups_pct": 84.0,
+            "trigger_reasons_from_polls": [
+              "MISSING_VIRT_POWER virt-host-01 (fail-closed)",
+              "MISSING_VIRT_POWER virt-host-02 (fail-closed)",
+              "MISSING_VIRT_POWER virt-host-04 (fail-closed)"
+            ],
+            "trigger_ups_pct": 81.0
+          }
+        ],
+        "pauses_missing_telemetry_fail_closed": 6,
+        "pauses_ups_ge_90pct": 5,
+        "polls_missing_circuit_a_reading": 12,
+        "polls_missing_circuit_b_reading": 2,
+        "total_pauses": 11,
+        "total_power_guard_polls": 121
+      },
+      "id": "P2-2",
+      "receipt": "receipt_2_triad_soak30",
+      "topic": "PowerGuard pause cause overstated & missing telemetry"
+    },
+    {
+      "detail": {
+        "audit_note_zero_mhz_sample_pct": "13-17% (exact measured active-sample zero rates below: 13.8%-15.8%)",
+        "balanced_repeats_active_gpu_act_mhz_mean": 285.6,
+        "disclosure": "45W steady-state per-node bucket range is 216.4-288.5 MHz (not 221-280 MHz), mean ~257 MHz vs repeats avg ~286 MHz, a modest drop with 13.8%-15.8% of active 1 Hz samples reading 0 MHz (13.1%-15.4% in steady8).",
+        "steady8_45w_per_node_gpu_act_mhz_max": 288.5,
+        "steady8_45w_per_node_gpu_act_mhz_mean": 257.25,
+        "steady8_45w_per_node_gpu_act_mhz_min": 216.4,
+        "zero_mhz_samples_by_node": {
+          "triad-node-01": {
+            "active_samples": 1170,
+            "steady8_samples": 480,
+            "zero_mhz_active_pct": 13.85,
+            "zero_mhz_active_samples": 162,
+            "zero_mhz_steady8_pct": 14.38,
+            "zero_mhz_steady8_samples": 69
+          },
+          "triad-node-02": {
+            "active_samples": 1170,
+            "steady8_samples": 480,
+            "zero_mhz_active_pct": 14.96,
+            "zero_mhz_active_samples": 175,
+            "zero_mhz_steady8_pct": 13.12,
+            "zero_mhz_steady8_samples": 63
+          },
+          "triad-node-03": {
+            "active_samples": 1170,
+            "steady8_samples": 480,
+            "zero_mhz_active_pct": 15.81,
+            "zero_mhz_active_samples": 185,
+            "zero_mhz_steady8_pct": 15.42,
+            "zero_mhz_steady8_samples": 74
+          }
+        }
+      },
+      "id": "P2-3",
+      "receipt": "receipt_2_triad_soak30",
+      "topic": "Arc Xe-LPG clock drop weaker than '221-280 MHz discovery'"
+    },
+    {
+      "detail": {
+        "active_repeat_node_phase_count": 24,
+        "all_throttle_pl1_frac_eq_1_0": true,
+        "disclosure": "Every active repeat window (24/24 node-phase records across 12 repeat phases) shows throttle_pl1_frac=1.0 at 53.42-62.87 W pkg. Ratios slightly above 3.0x reflect turbo-budget carryover, not pure unconstrained PL2 burst or superlinear scaling.",
+        "repeat_active_pkg_w_range": [
+          53.42,
+          62.87
+        ]
+      },
+      "id": "P2-4",
+      "receipt": "receipt_2_triad_soak30",
+      "topic": "Repeat 'PL2 burst' label is loose"
+    },
+    {
+      "detail": {
+        "disclosure": "Reverse L01 iperf3 is 2.2185 Gbps (~2.5x the 1GbE KV rate), so reverse usb_dbc_net->xhci_hcd KV transfer would likely miss the 3.0x threshold.",
+        "gbe_kv_rate_range_gbps": [
+          0.8576,
+          0.8847
+        ],
+        "kv_direction": "triad-node-01 (xhci_hcd) -> triad-node-02 (usb_dbc_net)",
+        "kv_link_id": "L01",
+        "l01_iperf3_forward_received_gbps": 3.445,
+        "l01_iperf3_reverse_received_gbps": 2.2185,
+        "reverse_ratio_vs_gbe_kv_approx": [
+          2.51,
+          2.59
+        ]
+      },
+      "id": "P2-5",
+      "receipt": "receipt_1_usbc_ring_and_kv",
+      "topic": "USB-C KV >=3.0x speedup measured one-way on L01 only"
+    },
+    {
+      "detail": {
+        "disclosure": "Valid wire-speed transport test with CRC32C+SHA-256 verification outside timer, NOT a live LLM KV tensor transfer proof.",
+        "generator": "live_track5a1_usbc.py:gen_payload (64 KiB BLAKE2b CTR seed tile)",
+        "payload_sizes_mib": {
+          "qwen3-1.7b": [
+            112.0,
+            45.5
+          ],
+          "qwen3-4b": [
+            144.0,
+            58.5
+          ],
+          "qwen3-8b": [
+            144.0,
+            58.5
+          ]
+        }
+      },
+      "id": "P2-6",
+      "receipt": "receipt_1_usbc_ring_and_kv",
+      "topic": "USB-C KV payloads are pseudorandom KV-sized bytes, not live LLM KV tensors"
+    },
+    {
+      "detail": {
+        "all_6_cells": {
+          "qwen3-1.7b_affine_k8v4": {
+            "aa_verdict": "VALID_DELTA",
+            "gbe_1g_gbps_mean": 0.8689,
+            "mean_speedup_x": 3.4591,
+            "median_speedup_x": 3.3828,
+            "t95_ci": [
+              3.2776,
+              3.6406
+            ],
+            "usbc_10g_gbps_mean": 2.9932
+          },
+          "qwen3-1.7b_fp16": {
+            "aa_verdict": "VALID_DELTA",
+            "gbe_1g_gbps_mean": 0.8604,
+            "mean_speedup_x": 3.4925,
+            "median_speedup_x": 3.402,
+            "t95_ci": [
+              3.3578,
+              3.6272
+            ],
+            "usbc_10g_gbps_mean": 2.9973
+          },
+          "qwen3-4b_affine_k8v4": {
+            "aa_verdict": "VALID_DELTA",
+            "gbe_1g_gbps_mean": 0.8812,
+            "mean_speedup_x": 3.4041,
+            "median_speedup_x": 3.3821,
+            "t95_ci": [
+              3.3474,
+              3.4608
+            ],
+            "usbc_10g_gbps_mean": 2.9987
+          },
+          "qwen3-4b_fp16": {
+            "aa_verdict": "VALID_DELTA",
+            "gbe_1g_gbps_mean": 0.8793,
+            "mean_speedup_x": 3.4409,
+            "median_speedup_x": 3.4188,
+            "t95_ci": [
+              3.4107,
+              3.4711
+            ],
+            "usbc_10g_gbps_mean": 3.0253
+          },
+          "qwen3-8b_affine_k8v4": {
+            "aa_verdict": "VALID_DELTA",
+            "gbe_1g_gbps_mean": 0.8576,
+            "mean_speedup_x": 3.5474,
+            "median_speedup_x": 3.3904,
+            "t95_ci": [
+              3.1869,
+              3.9079
+            ],
+            "usbc_10g_gbps_mean": 3.0013
+          },
+          "qwen3-8b_fp16": {
+            "aa_verdict": "NOISE_FLOOR_OR_INVALID",
+            "gbe_1g_gbps_mean": 0.8847,
+            "mean_speedup_x": 3.4231,
+            "median_speedup_x": 3.417,
+            "t95_ci": [
+              3.4023,
+              3.4439
+            ],
+            "usbc_10g_gbps_mean": 3.0284
+          }
+        },
+        "disclosure": "Previous registry summary omitted valid cell qwen3-8b affine_k8v4 (mean 3.5474x, pulled up by slow 1GbE trials; median 3.3904x, t-95% CI [3.1869, 3.9079]).",
+        "qwen3_8b_affine_k8v4": {
+          "aa_verdict": "VALID_DELTA",
+          "gbe_1g_gbps_mean": 0.8576,
+          "mean_speedup_x": 3.5474,
+          "median_speedup_x": 3.3904,
+          "t95_ci": [
+            3.1869,
+            3.9079
+          ],
+          "usbc_10g_gbps_mean": 3.0013
+        },
+        "qwen3_8b_fp16_invalidated_aa_drift_pct": 7.0454,
+        "valid_5_cell_mean_range_exact": [
+          3.4041,
+          3.5474
+        ],
+        "valid_5_cell_mean_range_rounded": "3.404-3.547x"
+      },
+      "id": "P2-7",
+      "receipt": "receipt_1_usbc_ring_and_kv",
+      "topic": "Registry valid 5-cell speedup range corrected (3.40-3.49x -> 3.404-3.547x)"
+    },
+    {
+      "detail": {
+        "disclosure": "qwen3-1.7b affine_k8v4 ran usbc_10g first in 8 of 10 paired trials (2/10 gbe_1g first).",
+        "trial_order_counts": {
+          "qwen3-1.7b_affine_k8v4": {
+            "gbe_first": 2,
+            "usbc_first": 8
+          },
+          "qwen3-1.7b_fp16": {
+            "gbe_first": 5,
+            "usbc_first": 5
+          },
+          "qwen3-4b_affine_k8v4": {
+            "gbe_first": 6,
+            "usbc_first": 4
+          },
+          "qwen3-4b_fp16": {
+            "gbe_first": 4,
+            "usbc_first": 6
+          },
+          "qwen3-8b_affine_k8v4": {
+            "gbe_first": 5,
+            "usbc_first": 5
+          },
+          "qwen3-8b_fp16": {
+            "gbe_first": 4,
+            "usbc_first": 6
+          }
+        }
+      },
+      "id": "P2-8",
+      "receipt": "receipt_1_usbc_ring_and_kv",
+      "topic": "Uneven trial randomization order"
+    }
+  ],
+  "pinned_untouched_original_receipts": {
+    "receipt_1_usbc_raw_file_count": 50,
+    "receipt_1_usbc_raw_sha256sums": {
+      "bytes": 4390,
+      "file": "usbc_raw/SHA256SUMS",
+      "path": "receipts/usbc_raw/SHA256SUMS",
+      "sha256": "601a096df6436e070801fc95fa996fa667a371089bd63f23ed2a8e74e89df872"
+    },
+    "receipt_1_usbc_ring_and_kv": {
+      "bytes": 197988,
+      "file": "usbc_10node_ring_and_kv_confirmation.json",
+      "path": "receipts/usbc_10node_ring_and_kv_confirmation.json",
+      "sha256": "ede8dcc76510403adf42725e92f5340d16b326de537b5aea5cc9678a7ca45e11"
+    },
+    "receipt_1_usbc_ring_and_kv_sha256_sidecar": {
+      "bytes": 108,
+      "file": "usbc_10node_ring_and_kv_confirmation.json.sha256",
+      "path": "receipts/usbc_10node_ring_and_kv_confirmation.json.sha256",
+      "sha256": "f6229d4d70705062cfccddf221de642f9f55e1064e18ffba287c384748c55f76"
+    },
+    "receipt_2_triad_raw_1hz_logs": [
+      {
+        "bytes": 580512,
+        "file": "triad_raw/soak_1hz_triad-node-01_20261221T051636Z.jsonl",
+        "path": "receipts/triad_raw/soak_1hz_triad-node-01_20261221T051636Z.jsonl",
+        "sha256": "4f1a6fcda68a405478103c73bd0d031023eff6c20b7fdaa314ae902a07f3e184"
+      },
+      {
+        "bytes": 579787,
+        "file": "triad_raw/soak_1hz_triad-node-02_20261221T051636Z.jsonl",
+        "path": "receipts/triad_raw/soak_1hz_triad-node-02_20261221T051636Z.jsonl",
+        "sha256": "eb046f90d2605838b9178e7a1d819d0142b926dd174e8f516e789db8720e42f3"
+      },
+      {
+        "bytes": 579567,
+        "file": "triad_raw/soak_1hz_triad-node-03_20261221T051636Z.jsonl",
+        "path": "receipts/triad_raw/soak_1hz_triad-node-03_20261221T051636Z.jsonl",
+        "sha256": "3d123e7ebb4c0f4a652d85e30817dcddea70881775444e127a73a7c157a9d7ba"
+      }
+    ],
+    "receipt_2_triad_raw_sha256sums": {
+      "bytes": 321,
+      "file": "triad_raw/SHA256SUMS",
+      "path": "receipts/triad_raw/SHA256SUMS",
+      "sha256": "855f6b00a4c62fbc91203b2515d399aebf47fe84e707b962f1192a7c333879c4"
+    },
+    "receipt_2_triad_soak30": {
+      "bytes": 548051,
+      "file": "triad_exp_post_02_soak30_confirmation.json",
+      "path": "receipts/triad_exp_post_02_soak30_confirmation.json",
+      "sha256": "16a63fa96e1563ad92f83e2eb2eaea4b3c5ab5b1f23dbeb8ad4831e24cf9eef2"
+    },
+    "receipt_2_triad_soak30_sha256_sidecar": {
+      "bytes": 109,
+      "file": "triad_exp_post_02_soak30_confirmation.json.sha256",
+      "path": "receipts/triad_exp_post_02_soak30_confirmation.json.sha256",
+      "sha256": "e9cc7a48c73abb6698a8570b597b40ec64526605b98554f4f4a45d4bf95055ec"
+    }
+  },
+  "schema": "orchestra-div5a-live-receipts-erratum-v1",
+  "ssh_or_gpu_used": false,
+  "timestamp_utc": "2026-12-21T06:12:00Z",
+  "verdict_impact": {
+    "EXP_D5A_TRIAD_SOAK30_H_D5_1": {
+      "reason": "Overall H_D5_1 fails >=2.70x threshold independently via embedding scaling: unpaused-12 sent scaling = 2.6642x < 2.70x (steady-state 45W 8-bucket = 2.5692x < 2.70x; whole-window 30-bucket = 1.7849x < 2.70x). Voiding the undercounted 1.8059x LLM figure removes the false LLM-collapse claim without altering the verdict.",
+      "verdict": "QUALIFIED_OR_NOT_SUPPORTED",
+      "verdict_unchanged": true
+    },
+    "EXP_D5A_USBC_RING_KV_H_D5_3": {
+      "reason": "1GbE A/A noise floor failed (7.0454% > 5.0%) on qwen3-8b fp16; 5/6 cells are VALID_DELTA (exact mean speedup range 3.4041-3.5474x), subject to one-way L01 and pseudorandom payload disclosures.",
+      "verdict": "QUALIFIED_OR_NOT_SUPPORTED",
+      "verdict_unchanged": true
+    }
+  },
+  "verified_unaffected_measurements": {
+    "repeat_3node_j_per_sent_gross_psys": 0.4503,
+    "repeat_3node_j_per_tok_gross_psys": 13.3482,
+    "repeat_scaling_sent_x": {
+      "mean": 3.0027,
+      "t95_ci": [
+        2.8332,
+        3.1721
+      ]
+    },
+    "repeat_scaling_tok_x": {
+      "mean": 2.9953,
+      "t95_ci": [
+        2.8923,
+        3.0984
+      ]
+    },
+    "restoration_all_nodes_ok": true,
+    "soak_sent_drift_first5_vs_last5_pct": -0.204,
+    "soak_unpaused12_j_per_sent_gross_psys": 0.434512,
+    "soak_unpaused12_sent_per_s_mean": 618.6,
+    "usbc_all_144_payloads_verified": true,
+    "usbc_lowest_speedup_ci_bound": 3.1869,
+    "usbc_ring_closed_healthy": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-02-ARROW-LAKE-TRIAD-OPENVINO-BUGS",
+  "title": "Arrow Lake-S Concurrent CPU + Arc Vulkan + NPU 3720 Triad & OpenVINO 2026.4.1 Silent Numerical Bugs (#40411 Linux Repro + MatMulInteger int32->f16 NaN)",
+  "generated_utc": "2026-12-25T07:25:00Z",
+  "claim_status": "EVIDENCE_BACKED_SHORT_WINDOW_AND_CONFIRMED_BUG_TRIAGE_WITH_SOAK30_CROSS_REF",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero raw or reversible hardware serials, zero secrets or credentials."
+  },
+  "cross_references": {
+    "disconfirmed_soak30_claim": "../04_disconfirmed_triad_soak30/BUNDLE_MANIFEST.json",
+    "cross_reference_note": "Short-window 3-node scaling (3 x 32.0 s, 2.960x embed / 3.003x LLM) MUST be read alongside Bundle 04 (EXP_D5A_TRIAD_SOAK30_ERRATUM_R1), whose verdict is QUALIFIED_OR_NOT_SUPPORTED for H_D5_1 (>=2.70x sustained over 30-min soak at steady-state 45W PL1: 2.6642x unpaused-12, 2.5692x steady-state 45W 8-bucket, 1.7849x whole-window 30-bucket). Note also that Bundle 02 used Xenova/all-MiniLM-L6-v2 model.onnx SHA-256 759c3cd2... whereas Bundle 04 used a distinct all-MiniLM-L6-v2 ONNX export (SHA-256 6fd5d72f...)."
+  },
+  "platform_and_software": {
+    "cpu": "Intel Core Ultra 5 235T (6P+8E, 14 cores, Arrow Lake-S, 35W base TDP class)",
+    "igpu": "Intel Graphics (ARL) [8086:7d67], arch=v12.70.4, 48 EUs, Mesa 26.2.4 Vulkan 1.4.354, libze-intel-gpu1 26.05.37020.3-1",
+    "npu": "Intel AI Boost NPU 3720 [8086:ad1d], intel_vpu, intel-level-zero-npu 1.39.1.20261119-44517102376~ubuntu26.04, NPU_COMPILER_VERSION=524293",
+    "os_kernel": "Ubuntu 26.04.1 LTS, Linux 7.0.0",
+    "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+    "ollama_versions_disclosed": "Nodes A & B: 0.40.18 (460,817,693 B VRAM); Node C: 0.40.12 (460,062,719 B VRAM); all 25/25 layers offloaded to Vulkan0",
+    "model_fixture_sha256": {
+      "model.onnx": "759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e",
+      "model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    },
+    "power_meter_boundary": "Intel RAPL MSR powercap (pkg, psys, core, uncore) ONLY — NOT external AC wall-meter calibrated."
+  },
+  "raw_receipts": [
+    {
+      "filename": "arrow_lake_triad_benchmark.json",
+      "bundled_path": "receipts/arrow_lake_triad_benchmark.json",
+      "bytes": 11189,
+      "sha256": "6de66529bcc743cc1335aeeccaf3082965cbbfc059257a3a1011a985c1aded05",
+      "original_private_archive_sha256": "6de66529bcc743cc1335aeeccaf3082965cbbfc059257a3a1011a985c1aded05",
+      "redacted_fields": [],
+      "role": "single_node_6phase_triad_benchmark",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_date": "2026-12-20",
+      "receipt_schema_version": 1,
+      "notes": "v1.0 single-node 6-phase sweep: idle, solo CPU/Arc/NPU, NPU+Arc pair (99.11%/96.28% retention, +14.51W pred vs +14.55W meas pkg), full Triad (243.58 sent/s + 12.29 tok/s at 66.63W pkg / 118.21W psys, PL1+PL2 active)."
+    },
+    {
+      "filename": "triad_3node_scaling.json",
+      "bundled_path": "receipts/triad_3node_scaling.json",
+      "bytes": 26208,
+      "sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+      "original_private_archive_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+      "redacted_fields": [],
+      "role": "three_node_counterbalanced_short_window_scaling",
+      "evidence_class": "CONFIRMED_HARDWARE_SHORT_WINDOW",
+      "receipt_date": "2026-12-20",
+      "receipt_schema_version": 1,
+      "notes": "v1.1 3-node counterbalanced 3x32.0s NTP-aligned (max offset 0.0226 ms) run: 709.51 sent/s (2.960x, 98.68% of 3x) + 23.90 win / 32.62 kernel tok/s (3.003x/3.005x), NPU cos_min=0.999997, 12/12 throttle_pl1_any=True, Node C Ollama 0.40.12 drift disclosed."
+    },
+    {
+      "filename": "arrow_lake_npu_40411.json",
+      "bundled_path": "receipts/arrow_lake_npu_40411.json",
+      "bytes": 23804,
+      "sha256": "f8f97f1e113e6dd0ec67d77d589026b8df7d4c60fa477db06a172aa579b43977",
+      "original_private_archive_sha256": "f8f97f1e113e6dd0ec67d77d589026b8df7d4c60fa477db06a172aa579b43977",
+      "redacted_fields": [],
+      "role": "linux_npu_40411_reproduction_and_odd_b_law",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_date": "2026-12-20",
+      "receipt_schema_version": 1,
+      "notes": "Independent Linux reproduction of openvino#40411 on NPU 3720 compiler 524293: FP32 b=1 exact (cos_min=0.999996), FP32 b=2..6 FAIL (cos_min 0.316-0.368, exact odd(b) row clusters), QDQ INT8 b=1..6 FAIL (cos_min 0.238-0.245), PyPI CompilerType.PLUGIN loader bug."
+    },
+    {
+      "filename": "arc_f16_nan_triage.json",
+      "bundled_path": "receipts/arc_f16_nan_triage.json",
+      "bytes": 14287,
+      "sha256": "dc5a6fcc0093f6a1a1b4bb15a3167b57e1a93e352081a200f1d4dfe5bbdcabdd",
+      "original_private_archive_sha256": "dc5a6fcc0093f6a1a1b4bb15a3167b57e1a93e352081a200f1d4dfe5bbdcabdd",
+      "redacted_fields": [],
+      "role": "openvino_matmul_integer_int32_to_f16_nan_triage",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_date": "2026-12-20",
+      "receipt_schema_version": 1,
+      "notes": "Controlled root-cause attribution: 98,304/98,304 NaN (b=1) and 589,824/589,824 NaN (b=6) on BOTH GPU default f16 AND CPU hint f16 (rules out neo GPU driver); clamping /Constant_1 still yields 100% NaN (rules out #40715); layer.4/5 int32 accumulators [-156570, +228606] overflow f16 max 65,504.0; clamping 36 casts yields 0 NaN."
+    }
+  ],
+  "companion_reproducer": {
+    "filename": "repro_openvino_matmul_int32_f16_nan.py",
+    "bundled_path": "repro/repro_openvino_matmul_int32_f16_nan.py",
+    "bytes": 2470,
+    "sha256": "481a1d0e39dc3d9393737db1eb81ca989f25e137861a8fd581d2dab1764d3ef7",
+    "role": "minimal_zero_download_onnx_reproducer",
+    "evidence_class": "VERIFIED_REPRODUCER_SCRIPT",
+    "notes": "Compact 67-line (ruff-formatted) standalone ONNX MatMulInteger int32->f16 reproducer (unscaled accum +-122,880 > 65,504). Note: script outputs and x=50 control are documented in the companion issue report rather than in a separate JSON receipt."
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_UPSTREAM_ISSUE_OPENVINO_MATMUL_F16_NAN.md"
+  ]
+}

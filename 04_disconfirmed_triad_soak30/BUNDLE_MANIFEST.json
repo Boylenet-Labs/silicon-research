@@ -1,0 +1,114 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-04-DISCONFIRMED-TRIAD-SOAK30",
+  "title": "Non-Confirmation (QUALIFIED_OR_NOT_SUPPORTED) of H_D5_1 (Sustained >=2.70x 3-Node Arrow Lake Triad 30-Minute Soak) & Erratum R1 Measurement Forensics",
+  "generated_utc": "2026-12-25T07:25:00Z",
+  "claim_status": "QUALIFIED_OR_NOT_SUPPORTED_PRESERVED_WITH_ERRATUM_R1",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero raw or reversible hardware serials/tags, zero facility electrical circuit ratings, zero internal AI-review trails."
+  },
+  "hypothesis_record": {
+    "family_id": "FAM_D5_TRIAD_SCALING_AND_USBC",
+    "hypothesis_id": "H_D5_1",
+    "experiment_id": "EXP_D5A_TRIAD_SOAK30_ERRATUM_R1",
+    "supersedes": "EXP_D5A_TRIAD_SOAK30",
+    "threshold_scaling_x": 2.7,
+    "verdict": "QUALIFIED_OR_NOT_SUPPORTED",
+    "verdict_unchanged_after_erratum_r1": true,
+    "registration_timing_disclosure": "The bundled registry record (reg_exp_d5a_triad.json) is timestamped 2026-12-21T06:12:00Z (post-run supersession after run start 2026-12-21T05:16:36Z) and does not pre-lock a single primary soak denominator.",
+    "summary": "Short-window 6-repeat scaling hits repeat_scaling_sent_x = 3.0027x embeddings (t-95% CI [2.8332, 3.1721]; ratio of means 696.12/232.19 = 2.9981x) and 2.9953x LLM under turbo-carryover PL1=1.0 (53.42-62.87 W/node), but 30-minute soak embedding scaling falls below the >=2.70x target across all three evaluated denominators: 2.6642x (12 unpaused buckets, 618.60 sent/s; derived t-95% CI [597.78, 639.43] sent/s -> [2.5745x, 2.7539x] straddles 2.70x), 2.5692x (post-hoc 8 steady-state 45W PL1 buckets, 596.54 sent/s at 134.98-136.36 W pkg), and 1.7849x (30-bucket whole window, 414.44 sent/s, confounded by 65.0% active duty cycle). Erratum R1 voids the raw 1.8059x LLM collapse (28.14% SoakBucketAccumulator stream-bucket undercount; per-bucket eval/kernel recoveries span 2.4479x-2.9822x in unpaused-12 and 2.7750x-2.8559x in steady-8 45W, while whole-active 1,170s stream throughput 26.41 tok/s yields 3.3677x) and the raw 394.631 W idle_baseline defect, leaving the canonical verdict QUALIFIED_OR_NOT_SUPPORTED unchanged on unaffected embedding scaling."
+  },
+  "cross_references": {
+    "short_window_triad_bundle": "../02_arrow_lake_triad_openvino_bugs/BUNDLE_MANIFEST.json",
+    "public_redaction_note": "Original private receipts contained lab hostnames, a NUT server IP, local filesystem paths, facility UPS/circuit labels, unrelated facility-wide rack/host wattage telemetry, and hardware service tags. All bundled JSON receipts in receipts/ are deterministically anonymized to logical lab labels (triad-node-01..03, virt-host-01..04, nut-monitor-01, compact-node-01..05, ups_unit_b, circuit_a/b), with unrelated facility-wide rack-circuit and host-wattage fields stripped from power_guard_pre, raw_repeat_phases[*].power_guard_pre, and soak30.power_guard_polls, while preserving 100% of measured Triad benchmark throughput, Triad RAPL pkg/psys, temperature, pause-trigger, and 1 Hz telemetry numbers and recording original private archive SHA-256 digests.",
+    "model_file_disclosure": "Bundle 04 used all-MiniLM-L6-v2 ONNX SHA-256 6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452, a distinct ONNX export file from Bundle 02's 759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e (identical seq=256 FP32 CPU batch=6 / NPU batch=1 topology and cos_min=0.999997 parity)."
+  },
+  "raw_receipts": [
+    {
+      "filename": "triad_exp_post_02_soak30_confirmation.json",
+      "bundled_path": "receipts/triad_exp_post_02_soak30_confirmation.json",
+      "bytes": 522494,
+      "sha256": "26f41840862824cc5143509f0828168e9c80492a50e85cdcbdcfb6efe0fc4d3f",
+      "original_private_archive_sha256": "16a63fa96e1563ad92f83e2eb2eaea4b3c5ab5b1f23dbeb8ad4831e24cf9eef2",
+      "redacted_fields": [
+        "node hostnames -> triad-node-01..03, compact-node-01..05, nut-monitor-01, virt-host-01..04, cluster-node-01..05",
+        "NUT server IP -> nut-monitor-01",
+        "facility UPS/circuit labels -> ups_unit_b, circuit_a/b",
+        "unrelated facility-wide rack circuit, virtualization-host, workstation, and non-Triad node wattage fields stripped from top-level power_guard_pre, all 13 raw_repeat_phases[*].power_guard_pre blocks, and soak30.power_guard_polls (all Triad RAPL, pause triggers, and temperature telemetry preserved)"
+      ],
+      "role": "sanitized_soak30_confirmation_receipt",
+      "evidence_class": "CONFIRMED_HARDWARE_WITH_VOIDED_SUBFIELDS",
+      "receipt_timestamp_utc": "2026-12-21T05:16:36Z",
+      "receipt_schema": "orchestra-div5a-triad-exp-post-02-soak30-confirmation-v1",
+      "notes": "Sanitized confirmation receipt (seed=1042, 6 balanced repeats + 1800s soak across triad-node-01..03, pinned Ollama 0.40.18 SHA256 73af1097..., prod 0.40.12 verified untouched). Retains P1-1 voided soak LLM bucket fields and P1-2 voided idle_baseline (394.631 W); embedding scaling metrics unaffected."
+    },
+    {
+      "filename": "div5a_live_receipts_erratum_r1.json",
+      "bundled_path": "receipts/div5a_live_receipts_erratum_r1.json",
+      "bytes": 25152,
+      "sha256": "8915c0f246b8770a55c915b80fa3e2276f7c06d5a7f69452f9766fd2f10b0887",
+      "original_private_archive_sha256": "ed81f8fa2a03cfd68abb8939afbb5075899fb92fdc2eafe4afde184b9e35ec0a",
+      "redacted_fields": [
+        "local paths -> repo-relative receipts/ paths",
+        "internal hostnames, raw service tag in pause #7, facility UPS/circuit labels, and internal audit model identifier"
+      ],
+      "role": "formal_erratum_r1_voiding_and_reconciliation",
+      "evidence_class": "VERIFIED_POST_HOC_ERRATUM",
+      "receipt_timestamp_utc": "2026-12-21T06:12:00Z",
+      "receipt_schema": "orchestra-div5a-live-receipts-erratum-v1",
+      "notes": "Formal Erratum R1 following independent post-run audit: documents P1-1 (28.14% LLM bucket undercount, 22,209 vs 30,904 tokens), P1-2 (idle_baseline loaded-phase defect, recovered true idle 98.02 W psys / 32.21 W pkg), P2-1..P2-4 Triad disclosures + P2-5..P2-8 sibling USB-C ring disclosures, and confirms H_D5_1 verdict remains QUALIFIED_OR_NOT_SUPPORTED."
+    },
+    {
+      "filename": "reg_exp_d5a_triad.json",
+      "bundled_path": "receipts/reg_exp_d5a_triad.json",
+      "bytes": 7483,
+      "sha256": "fab7e7b060125aa4b4394cc918cdf53d1c8d3adb39af0213067ed7de879c2942",
+      "original_private_archive_sha256": "c366f455d371fc46851c9faabd2c00ad2e7992dade8c67e886473a1b697baecc",
+      "redacted_fields": [
+        "local paths -> repo-relative receipts/ paths",
+        "internal hostnames, partial host octets, facility UPS/circuit labels, and internal audit model identifier"
+      ],
+      "role": "research_registry_entry_exp_d5a_triad_erratum_r1",
+      "evidence_class": "VERIFIED_REGISTRY_RECORD",
+      "receipt_timestamp_utc": "2026-12-21T06:12:00Z",
+      "notes": "Post-run Erratum R1 registry record superseding EXP_D5A_TRIAD_SOAK30 with full statistical outcome, voided_raw_fields list, and rerun remediation requirements."
+    }
+  ],
+  "companion_1hz_logs": [
+    {
+      "filename": "soak_1hz_triad-node-01_20261221T051636Z.jsonl",
+      "bundled_path": "receipts/triad_raw/soak_1hz_triad-node-01_20261221T051636Z.jsonl",
+      "bytes": 580512,
+      "sha256": "4f1a6fcda68a405478103c73bd0d031023eff6c20b7fdaa314ae902a07f3e184",
+      "original_private_archive_sha256": "4f1a6fcda68a405478103c73bd0d031023eff6c20b7fdaa314ae902a07f3e184",
+      "role": "raw_1hz_soak_telemetry_triad_node_01",
+      "evidence_class": "CONFIRMED_HARDWARE_RAW_TELEMETRY"
+    },
+    {
+      "filename": "soak_1hz_triad-node-02_20261221T051636Z.jsonl",
+      "bundled_path": "receipts/triad_raw/soak_1hz_triad-node-02_20261221T051636Z.jsonl",
+      "bytes": 579787,
+      "sha256": "eb046f90d2605838b9178e7a1d819d0142b926dd174e8f516e789db8720e42f3",
+      "original_private_archive_sha256": "eb046f90d2605838b9178e7a1d819d0142b926dd174e8f516e789db8720e42f3",
+      "role": "raw_1hz_soak_telemetry_triad_node_02",
+      "evidence_class": "CONFIRMED_HARDWARE_RAW_TELEMETRY"
+    },
+    {
+      "filename": "soak_1hz_triad-node-03_20261221T051636Z.jsonl",
+      "bundled_path": "receipts/triad_raw/soak_1hz_triad-node-03_20261221T051636Z.jsonl",
+      "bytes": 579567,
+      "sha256": "3d123e7ebb4c0f4a652d85e30817dcddea70881775444e127a73a7c157a9d7ba",
+      "original_private_archive_sha256": "3d123e7ebb4c0f4a652d85e30817dcddea70881775444e127a73a7c157a9d7ba",
+      "role": "raw_1hz_soak_telemetry_triad_node_03",
+      "evidence_class": "CONFIRMED_HARDWARE_RAW_TELEMETRY"
+    }
+  ],
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_ERRATUM_THREATS_TO_VALIDITY.md"
+  ]
+}

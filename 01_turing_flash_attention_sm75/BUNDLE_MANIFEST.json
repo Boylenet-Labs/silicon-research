@@ -1,0 +1,161 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-01-TURING-FLASH-ATTENTION-SM75",
+  "title": "Silent Correctness Over Micro-Benchmarks: 4-Arm Turing FlashAttention Attribution & Thermal Artifact Forensics",
+  "generated_utc": "2026-12-25T07:25:00Z",
+  "claim_status": "EVIDENCE_BACKED_WITH_EXPLICIT_LOSS_CASES_AND_THERMAL_CORRECTION",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero raw or reversible hardware serials, zero secrets or credentials, zero unlicensed third-party CUDA source redistribution."
+  },
+  "build_provenance": {
+    "build_host_role": "build-host-cpu-01 (CPU-only build host, sm_75 target)",
+    "nvcc": "12.4.131",
+    "host_compiler": "g++-13 (13.4.0)",
+    "torch_version": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "transformers_version": "5.27.1",
+    "model": "Qwen/Qwen3-1.7B (FP16)",
+    "compile_flags": "-std=c++17 --expt-relaxed-constexpr -arch=sm_75 -O3 --use_fast_math --ptxas-options=-v -lineinfo",
+    "cutlass_commit": "df18f5e4f5de76bed8be1de8e4c245f2f5ec3020",
+    "upstream_B_repo": "ssiu/flash-attention-turing",
+    "upstream_B_commit": "9ef98fcb506bb1e2fe3cece50935e2935bf6b124",
+    "upstream_B_so_sha256": "02c22753b8130f84dc0ba04ee8e2658557f624d33e38353816f1b2bc55ea28eb",
+    "patched_C_branch": "research-fork/flash-attention-turing@fix/sm75-stream-smem-guards-perf",
+    "patched_C_commit": "4558dc36ecd503fd26057bce1f19aac73956f1d0",
+    "patched_C_orig_fork_commit": "34a5ca6adc05b785dc2ec988b09aef9f7aba0011",
+    "patched_C_so_sha256": "06a11601662f66e086ac14c91dc5f43423e6896758e4195eab15905da49bd1c7",
+    "upstream_licensing_notice": "Upstream ssiu/flash-attention-turing lacks an upstream LICENSE file, and open upstream PR #27 collides with the head_dim=256 guard. Accordingly, this public repository distributes ONLY benchmark receipts, methodology, and analysis — zero third-party CUDA source or compiled binaries."
+  },
+  "raw_receipts": [
+    {
+      "filename": "p0a_2080ti_3way.json",
+      "bundled_path": "receipts/p0a_2080ti_3way.json",
+      "bytes": 562648,
+      "sha256": "b181ca682103d010a336732e1e32ba58622abf00ab04f7ca6b1d66ffa0ac92de",
+      "original_private_archive_sha256": "8ccb54be3d356dae0ed01c534eea64ba3d01491efbe83bd0ef31dc58ba252d70",
+      "redacted_fields": [
+        "build_provenance.build_host",
+        "pre_post_note (fork owner handle)"
+      ],
+      "role": "primary_4arm_benchmark_rtx2080ti",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-20T15:06:43Z",
+      "notes": "RTX 2080 Ti (11,263.56 MiB / 10.9996 GiB): 54 kernel shapes x 5 randomized rounds (round_execution_order recorded; no explicit PRNG seed field) + Qwen3-1.7B E2E prefill/decode/PPL/profiler; cool 33-54C, 0 SwThermalSlowdown."
+    },
+    {
+      "filename": "p0a_t4_3way.json",
+      "bundled_path": "receipts/p0a_t4_3way.json",
+      "bytes": 604214,
+      "sha256": "3611f2fa877afbec68421c6b2db95f06c2606cac999c5f440c4cf6c294d316ef",
+      "original_private_archive_sha256": "4044ae0fcf737f99b9c8fe5f36cad38ade349a34faf3c29fc730f5ef45185904",
+      "redacted_fields": [
+        "build_provenance.build_host",
+        "pre_post_note (fork owner handle)"
+      ],
+      "role": "primary_4arm_benchmark_t4_thermal_pure",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-20T17:19:20Z",
+      "notes": "Tesla T4 (15,095.06 MiB / 14.7413 GiB): thermal-pure rerun replacing 76 rejected trials; residual_ge80c_or_throttled_after_rerun_count=0; S=8192 A_sdpa corrected 25,159.84 ms -> 14,863.45 ms (10.89x -> 6.4321x). Schedule disclosure: although round_schedule records a randomized permutation per round, round_execution_order ran in fixed arm order (A_sdpa -> A_sdpa_eff -> B_upstream -> C_patched) across rounds 0..4."
+    },
+    {
+      "filename": "p0a_t4_3way_pre_cool_archive.json",
+      "bundled_path": "receipts/p0a_t4_3way_pre_cool_archive.json",
+      "bytes": 578717,
+      "sha256": "2d0ada9e818bef7ea04adf194bee78dbd983de179bfe0177ffe1989bdafdfa05",
+      "original_private_archive_sha256": "e138d118f86cca9ae8a7e3eecf7dbde0fb51a41cd53e9cad76028f58c6d93601",
+      "redacted_fields": [
+        "build_provenance.build_host",
+        "pre_post_note (fork owner handle)"
+      ],
+      "role": "preserved_pre_cool_thermal_confounder_archive",
+      "evidence_class": "CONFIRMED_HARDWARE_CONFOUNDED_ARCHIVE",
+      "receipt_timestamp_utc": "2026-12-20T16:11:37Z",
+      "notes": "Preserved pre-cooldown T4 receipt documenting 76 thermally tainted trials (84C / 300 MHz SwThermalSlowdown producing spurious 10.8878x at S=8192)."
+    },
+    {
+      "filename": "p0a_cudagraph_and_guards.json",
+      "bundled_path": "receipts/p0a_cudagraph_and_guards.json",
+      "bytes": 50351,
+      "sha256": "5682be5f4d17bd83dbdc04e860912509b750a08b6080bc8c0bb42e46dd1f4891",
+      "original_private_archive_sha256": "6ae493e307b0e025f627049646af193e95d1fb22bc4c87d5402a418ac7f91651",
+      "redacted_fields": [
+        "build_provenance.build_host",
+        "direct_hd256_zero_check_t4.note (partial host octet)"
+      ],
+      "role": "cudagraph_stream_smem_guards_verification",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-20T15:09:03Z",
+      "notes": "Dual-GPU correctness battery: CUDAGraph 0/6 (B) vs 6/6 (C), async stream race stream 7 vs 45, 2/7 vs 7/7 input guards incl. direct_hd256_zero_check_t4, cudaFuncSetAttribute 20/20 vs 0/20, dynamic SMEM 65,536 B vs 32,768/49,152 B."
+    },
+    {
+      "filename": "ptxas_compare.json",
+      "bundled_path": "receipts/ptxas_compare.json",
+      "bytes": 19992,
+      "sha256": "96f18fe72014682490cecfb7e795e3aecb2ff9a0d89ade649a9400e9112180e5",
+      "original_private_archive_sha256": "96f18fe72014682490cecfb7e795e3aecb2ff9a0d89ade649a9400e9112180e5",
+      "redacted_fields": [],
+      "role": "ptxas_register_and_spill_comparison",
+      "evidence_class": "VERIFIED_BUILD_ARTIFACT",
+      "notes": "ptxas -v telemetry across all 42 compiled kernels for B and C: 0 local-memory spills in both builds; fwd hd=64 uses 234-254 regs/thread x 256 threads -> register-limited at 1 CTA/SM even after 32 KiB SMEM reduction."
+    }
+  ],
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_PAPER_SECTION.md"
+  ],
+  "headline_verified_metrics": {
+    "cudagraph_fwd_mutation_tracking": {
+      "B_upstream": "0/6 (max_abs_diff 0.51-4.31 2080Ti, 0.68-3.62 T4)",
+      "C_patched": "6/6 (max_abs_diff 0.000155-0.001154 2080Ti, 0.000170-0.001109 T4)"
+    },
+    "async_nondefault_stream_isolation": {
+      "B_upstream": "FAIL (stream 7, snap_all_zero=True, max_err 3.695/3.367)",
+      "C_patched": "PASS (stream 45, match=1.0, max_err 0.001015/0.001069)"
+    },
+    "input_guards_pass": {
+      "B_upstream": "2/7 (hd=256 silent all-zero, noncontig err 5.051/4.917, fp32 NaN, bf16 garbage, bwd fp16 lse NaN)",
+      "C_patched": "7/7"
+    },
+    "cudaFuncSetAttribute_per_20_calls": {
+      "B_upstream": "20/20",
+      "C_patched": "0/20"
+    },
+    "tiny_dispatch_s64_d64_us": {
+      "rtx2080ti": {
+        "B": 64.56,
+        "C": 32.73,
+        "speedup_x": 1.9725
+      },
+      "t4": {
+        "B": 76.18,
+        "C": 54.42,
+        "speedup_x": 1.3999
+      }
+    },
+    "t4_s8192_thermal_artifact_correction": {
+      "pre_cool_fake_C_vs_A_x": 10.8878,
+      "thermal_pure_C_vs_A_x": 6.4321,
+      "rejected_trials": 76,
+      "residual_hot": 0
+    },
+    "kernel_54shape_standard_medians": {
+      "rtx2080ti_C_vs_A_eff_x": 1.39145,
+      "rtx2080ti_C_vs_B_x": 1.03825,
+      "t4_pure_C_vs_A_eff_x": 1.80675,
+      "t4_pure_C_vs_B_x": 1.0404
+    },
+    "loss_cases_disclosed": [
+      "T4 E2E S=16384 prefill C/B = 0.9948x (5,887.343 ms vs 5,856.750 ms; +0.52% higher latency / -0.52% speedup)",
+      "2080 Ti E2E S=512 prefill C/B = 0.9633x (71.390 ms vs 68.767 ms; +3.81% higher latency / -3.67% speedup; raw receipt delta_C_vs_B_pct=-3.81); also 2080 Ti S=512 A_sdpa_eff (117.304 ms) is slower than A_sdpa (79.292 ms) across n=3 noisy trials; T4 S=512 C/B = 0.9978x (+0.22% latency / -0.22% speedup)",
+      "Kernel B=4 D=128 raw 5-round medians under SwPowerCap: min C/B = 0.8999x (2080 Ti) and 0.8492x (T4)",
+      "T4 T_q=1 decode fallback: A_sdpa_eff (15.60-19.06 tok/s) beats B/C (12.64-16.65 tok/s) by +12-23% because B/C fall back to stock enable_gqa=True SDPA; on 2080 Ti decode (same shared B/C fallback), 3-round variance yields C/B = 0.649x (10.065 vs 15.510 tok/s, technical_systems_nat) and 0.773x (12.478 vs 16.138 tok/s, python_code_nat)",
+      "T4 kernel schedule disclosure: round_execution_order executed in fixed order (A_sdpa -> A_sdpa_eff -> B_upstream -> C_patched) across rounds 0..4 despite randomized round_schedule metadata",
+      "Register ceiling: 234-254 regs/thread keeps fwd hd=64 at 1 CTA/SM despite halving dynamic SMEM from 65,536 B to 32,768 B",
+      "Upstream licensing/collision: ssiu/flash-attention-turing has no LICENSE file and open PR #27 collides with head_dim=256"
+    ]
+  }
+}

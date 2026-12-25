@@ -1,0 +1,91 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-03-USBC-BLEST-V2-MPTCP-LIVELOCK",
+  "title": "Ubuntu 7.0.0-48 Core MPTCP __mptcp_add_backlog() Livelock Forensics & Heterogeneous usbc_blest_v2 Multipath Scheduling",
+  "generated_utc": "2026-12-25T06:55:00Z",
+  "claim_status": "EVIDENCE_BACKED_PHYSICAL_AND_SEPARATED_SYNTHETIC_NETNS",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs (all test endpoints use RFC 5737 TEST-NET addresses), zero partial host octets, zero local home paths, zero personal usernames or handles, zero raw or reversible hardware serials, zero secrets or credentials."
+  },
+  "hardware_and_kernel": {
+    "kernel_tested": "7.0.0-48-boylenet-dbcnet-v6 (Ubuntu 7.0.0-48 base + patch 0003-mptcp-export-sched-ops-and-add-usbc-blest; no separate unpatched stock-kernel receipt bundled)",
+    "primary_physical_link": "USB-C xhci_dbc point-to-point (MTU 16384, ~3.4 Gbps target->host / ~2.2 Gbps host->target, ping min 0.052 ms)",
+    "secondary_physical_link_verified_ethtool": "1000Mb/s Ethernet (Full duplex, MTU 9000, eth0) — corrects earlier immutable v1 receipt headers that mislabeled it 2.5GbE / MTU 1500",
+    "upstream_livelock_fix_ref": "multipath-tcp/mptcp_net-next commit a7ba9265ff (net/mptcp/protocol.c:773-780 backlog cap via MPTCP_MIB_BACKLOGDROP; 2445-2455 removes sk_rmem_alloc_get > sk_rcvbuf spool gate)",
+    "required_harness_mitigation_on_unpatched_kernel": "SO_RCVBUF=4 MiB (4,194,304 B) or 50 ms initial settle delay"
+  },
+  "raw_receipts": [
+    {
+      "filename": "physical_usbc_blest_v2_fixed.json",
+      "bundled_path": "receipts/physical_usbc_blest_v2_fixed.json",
+      "bytes": 31010,
+      "sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+      "original_private_archive_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+      "redacted_fields": [],
+      "role": "physical_2node_24run_v2_recovery_matrix",
+      "evidence_class": "CONFIRMED_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-20T14:49:24Z",
+      "receipt_schema": "boylenet.multipath.physical_usbc_blest_v2_fixed.v1",
+      "notes": "24/24 zero-stall physical runs (6 configs x 2 directions x 2 endpoint modes, SO_RCVBUF=4 MiB): v2_agg hits 4.322 Gbps (a->b) and 3.120 Gbps (b->a); unfixed v1 also runs stall-free (3.416/2.217 Gbps), proving 4 MiB fixes the livelock while v2 unlocks +26.5%/+40.7% aggregation and policy separation."
+    },
+    {
+      "filename": "physical_usbc_blest_active_active.json",
+      "bundled_path": "receipts/physical_usbc_blest_active_active.json",
+      "bytes": 2965,
+      "sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
+      "original_private_archive_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
+      "redacted_fields": [],
+      "role": "immutable_v1_negative_control_0002gbps_stall",
+      "evidence_class": "CONFIRMED_HARDWARE_NEGATIVE_CONTROL",
+      "receipt_timestamp_utc": "2026-12-20T13:41:43Z",
+      "receipt_schema": "boylenet.multipath.physical_active_active.v1",
+      "notes": "Immutable v1 active-active receipt preserving the 0.002 Gbps (1.5 Mbps) CLOSE-WAIT reverse stall over 15.019 s (tx_usbc=0.5 MiB, tx_eth=0.4 MiB, bulk_mib=2.8 MiB). Header mislabels secondary NIC as 2.5GbE/MTU 1500 (preserved verbatim; corrected via ethtool in v2)."
+    },
+    {
+      "filename": "physical_usbc_blest_backup.json",
+      "bundled_path": "receipts/physical_usbc_blest_backup.json",
+      "bytes": 2482,
+      "sha256": "2c3f9771ed4cdd6dbfe36b86e8efbbec053ae9b488a3d419ef284f0af4c747b5",
+      "original_private_archive_sha256": "2c3f9771ed4cdd6dbfe36b86e8efbbec053ae9b488a3d419ef284f0af4c747b5",
+      "redacted_fields": [],
+      "role": "immutable_v1_backup_flag_baseline",
+      "evidence_class": "CONFIRMED_HARDWARE_HISTORICAL",
+      "receipt_timestamp_utc": "2026-12-20T13:39:52Z",
+      "receipt_schema": "boylenet.multipath.physical_usbc_blest.v1",
+      "notes": "Immutable v1 backup-mode baseline (default 3.418/2.219 Gbps vs usbc_blest v1 3.382/2.217 Gbps). Same preserved v1 header label discrepancy (2.5GbE/MTU 1500 vs actual 1000Mb/s MTU 9000)."
+    },
+    {
+      "filename": "netns_asym_v2_receipt.json",
+      "bundled_path": "receipts/netns_asym_v2_receipt.json",
+      "bytes": 4817,
+      "sha256": "38d80def574f430ff99c20aed489467320a508f5bb7219e7c81476f75cd011bd",
+      "original_private_archive_sha256": "38d80def574f430ff99c20aed489467320a508f5bb7219e7c81476f75cd011bd",
+      "redacted_fields": [],
+      "role": "synthetic_netns_asym_flap_mixed_bench",
+      "evidence_class": "SYNTHETIC_NETNS_EMULATION",
+      "receipt_schema": "netns-asym-bench-v1",
+      "notes": "Official netns_asym_bench.py --execute (sch_tbf + sch_netem): v1 spills 28,345,064 B onto Eth (55 retrans) in asym; v2 mode=1 (usbc_pref) hits 3184.74 Mbps with 0 B Eth spillover and 2 retrans."
+    },
+    {
+      "filename": "netns_inverted_and_4modes_receipt.json",
+      "bundled_path": "receipts/netns_inverted_and_4modes_receipt.json",
+      "bytes": 62932,
+      "sha256": "941d4f963ac206a10604d42b4e3d6c20f695b560e820dc149602f5f6cf9427b0",
+      "original_private_archive_sha256": "941d4f963ac206a10604d42b4e3d6c20f695b560e820dc149602f5f6cf9427b0",
+      "redacted_fields": [],
+      "role": "synthetic_netns_inverted_asym_3path_4modes",
+      "evidence_class": "SYNTHETIC_NETNS_EMULATION",
+      "receipt_timestamp_utc": "2026-12-20T14:44:33Z",
+      "receipt_schema": "boylenet.multipath.netns_inverted_and_4modes.v1",
+      "notes": "18 MP_JOIN-verified runs (MPTcpExtMPJoinAckRx>=3) + 36 preserved extended_suite_runs (incl. unswapped MPJoinAckRx=0 rows disclosed verbatim). Inverted asym (2.5G Eth > 2.2G USB-C): v1 starves at 2.187 Gbps vs v2_agg 4.538 / v2_low_lat 4.539 / v2_adaptive 4.537 Gbps. 3-path sym delay: v2_adaptive 7.700 Gbps / v2_agg 7.695 Gbps."
+    }
+  ],
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_PAPER_SECTION.md"
+  ]
+}

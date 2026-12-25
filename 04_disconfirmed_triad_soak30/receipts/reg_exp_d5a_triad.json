@@ -1,0 +1,140 @@
+{
+  "bottleneck_class": "Thermal",
+  "dataset_fingerprint": "idle_baseline (16s, VOIDED active-nodes bug; recovered true idle 98.02W from 12 inactive solo-arm observations) + 6 balanced counterbalanced repeats (2/2/2 solo, 3 AB / 3 BA, 32s win, seed=1042, all throttle_pl1_frac=1.0 at 53.4-62.9W) + 30-min (1800s) 3-node soak (1170s active / 630s paused = 65.0% duty cycle, 11 PowerGuard pauses: 5 UPS>=90% + 6 fail-closed missing telemetry, 12/121 polls missing circuit_a)",
+  "dataset_split": "CONFIRMATION",
+  "division": "D5",
+  "erratum_r1": {
+    "audit_ref": "independent_post_run_audit_erratum_r1",
+    "bytes": 26051,
+    "path": "receipts/div5a_live_receipts_erratum_r1.json",
+    "sha256": "ed81f8fa2a03cfd68abb8939afbb5075899fb92fdc2eafe4afde184b9e35ec0a",
+    "sidecar": "receipts/div5a_live_receipts_erratum_r1.json.sha256"
+  },
+  "experiment_id": "EXP_D5A_TRIAD_SOAK30_ERRATUM_R1",
+  "failure_class": "ATTRIBUTION_AND_IDLE_BASELINE_ERRATUM",
+  "follow_up": "1) Re-run uninterrupted 30-min soak in quiet ups_unit_b window with PL1-matched 1-node baseline using fixed SoakBucketAccumulator (live_triad_node_worker.py), fail-closed validate_idle_baseline_phase + pause_reason logging (live_track5a2_triad.py), and OLLAMA_HOST-scoped verify_staged_binary (isolated_ollama_04018.py); 2) Treat Arc clock drop under 45W PL1 cautiously (216.4-288.5 MHz, mean 257.3 MHz vs repeats 285.6 MHz, 13.8-15.8% zero-MHz samples).",
+  "generation": "Gen0",
+  "hardware_fingerprint": "3x Arrow Lake-S SFF (Core Ultra 5 235T, 14c + Arc Xe-LPG + NPU 3720, PL1=45W steady-state): triad-node-01, triad-node-02, triad-node-03, dedicated lab power circuit, NTP offsets -4us/-2us/+3.5us",
+  "hypothesis": "H_D5_1 (FAM_D5_TRIAD_SCALING_AND_USBC, Erratum R1 superseding EXP_D5A_TRIAD_SOAK30): 3-node Arrow Lake Triad sustains >=2.70x aggregate embedding+LLM scaling over 30-min soak with version-pinned Ollama 0.40.18 and >=5 randomized repeats.",
+  "model_fingerprint": "OpenVINO 2026.4.1 all-MiniLM-L6-v2 ONNX FP32 (CPU batch=6, NPU static batch=1 openvino#40411, 0 FakeQuantize, cos_min=0.999997) + isolated Ollama 0.40.18 Vulkan0 qwen2.5-coder:0.5b (sha256 73af1097...)",
+  "parent_id": "EXP_D5A_TRIAD_SOAK30",
+  "preregistered_family_id": "FAM_D5_TRIAD_SCALING_AND_USBC",
+  "raw_receipts": [
+    {
+      "bytes": 548051,
+      "path": "receipts/triad_exp_post_02_soak30_confirmation.json",
+      "sha256": "16a63fa96e1563ad92f83e2eb2eaea4b3c5ab5b1f23dbeb8ad4831e24cf9eef2"
+    },
+    {
+      "bytes": 580512,
+      "path": "receipts/triad_raw/soak_1hz_triad-node-01_20261221T051636Z.jsonl",
+      "sha256": "4f1a6fcda68a405478103c73bd0d031023eff6c20b7fdaa314ae902a07f3e184"
+    },
+    {
+      "bytes": 579787,
+      "path": "receipts/triad_raw/soak_1hz_triad-node-02_20261221T051636Z.jsonl",
+      "sha256": "eb046f90d2605838b9178e7a1d819d0142b926dd174e8f516e789db8720e42f3"
+    },
+    {
+      "bytes": 579567,
+      "path": "receipts/triad_raw/soak_1hz_triad-node-03_20261221T051636Z.jsonl",
+      "sha256": "3d123e7ebb4c0f4a652d85e30817dcddea70881775444e127a73a7c157a9d7ba"
+    },
+    {
+      "bytes": 26051,
+      "path": "receipts/div5a_live_receipts_erratum_r1.json",
+      "sha256": "ed81f8fa2a03cfd68abb8939afbb5075899fb92fdc2eafe4afde184b9e35ec0a"
+    }
+  ],
+  "reproduction_cmd": "python3 live_track5a2_triad.py --seed 1042 --repeats 6 --trial-window-s 32.0 --soak-duration-s 1800.0 --bucket-s 60.0 --ollama-model qwen2.5-coder:0.5b --ollama-port 11435 --power-poll-s 15.0",
+  "reservation_id": "lease-triad-div5a",
+  "software_fingerprint": "live_track5a2_triad.py + live_triad_node_worker.py + isolated_ollama_04018.py (prod 0.40.12 untouched on all 3 nodes) + run_triad_24engine_sweep.py; post-run R1 code fixes applied without altering raw receipts",
+  "statistical_outcome": {
+    "arc_mhz_steady8_45w_range": [
+      216.4,
+      288.5
+    ],
+    "arc_mhz_steady8_vs_repeats_mean": [
+      257.25,
+      285.6
+    ],
+    "arc_mhz_zero_sample_pct_range": [
+      13.85,
+      15.81
+    ],
+    "h_d5_1_verdict": "QUALIFIED_OR_NOT_SUPPORTED (6-repeat turbo-carryover PL1=1.0 windows: sent 3.0027x, tok 2.9953x; soak unpaused-12 sent 2.6642x < 2.70x, steady-45W 8-bucket sent 2.5692x, whole-window 30-bucket sent 1.7849x; bucket-derived soak LLM tok metrics VOIDED per erratum_r1, honest kernel-derived ~2.6-2.8x / ~12 J/tok straddles 2.70x)",
+    "idle_baseline_defect": "VOIDED: raw idle_baseline captured loaded 3-node phase (394.631 W psys), clamping all *_inc_psys fields to 0.0; recovered true idle from 12 inactive solo-arm observations = 98.02 W (32.6717 W/node) -> ~0.3093 J/sent repeats, ~0.2761 J/sent soak unpaused-12",
+    "repeat_1node_psys_w_mean": 104.7313,
+    "repeat_1node_sent_per_s_mean": 232.1883,
+    "repeat_1node_tok_per_s_win_mean": 7.8433,
+    "repeat_3node_j_per_sent_gross_psys_mean": 0.4503,
+    "repeat_3node_j_per_sent_inc_psys_recovered": 0.3093,
+    "repeat_3node_j_per_tok_gross_psys_mean": 13.3482,
+    "repeat_3node_j_per_tok_inc_psys_recovered": 9.1719,
+    "repeat_3node_psys_w_mean": 313.5288,
+    "repeat_3node_sent_per_s_mean": 696.1183,
+    "repeat_3node_tok_per_s_win_mean": 23.4783,
+    "repeat_active_all_pl1_frac_1_0": true,
+    "repeat_active_pkg_w_range": [
+      53.42,
+      62.87
+    ],
+    "repeat_scaling_sent_t95_ci": [
+      2.8332,
+      3.1721
+    ],
+    "repeat_scaling_sent_x": 3.0027,
+    "repeat_scaling_tok_t95_ci": [
+      2.8923,
+      3.0984
+    ],
+    "repeat_scaling_tok_x": 2.9953,
+    "restoration_all_nodes_ok": true,
+    "soak_active_s_of_1800": 1170,
+    "soak_llm_bucket_undercount_pct": 28.14,
+    "soak_llm_bucket_vs_win_stream_tokens": [
+      22209,
+      30904
+    ],
+    "soak_llm_kernel_derived_estimate_range": "~2.6-2.8x scaling, ~12 J/tok gross psys (unpaused12 eval/60s 2.4479x & sum(kernel) 2.9822x; steady8 eval/60s 2.8559x & sum(kernel) 2.7750x)",
+    "soak_pause_events_breakdown": {
+      "missing_telemetry_fail_closed": 6,
+      "polls_missing_circuit_a": 12,
+      "polls_missing_circuit_b": 2,
+      "total": 11,
+      "ups_ge_90pct": 5
+    },
+    "soak_pl1_45w_8bucket_pkg_w_range": [
+      134.98,
+      136.36
+    ],
+    "soak_pl1_45w_8bucket_scaling_sent_x": 2.5692,
+    "soak_pl1_45w_8bucket_sent_per_s_mean": 596.54,
+    "soak_pl1_45w_8bucket_sent_per_s_range": [
+      595.83,
+      599.11
+    ],
+    "soak_sent_drift_first5_vs_last5_pct": -0.204,
+    "soak_unpaused12_j_per_sent_gross_psys": 0.4345,
+    "soak_unpaused12_j_per_sent_inc_psys_recovered": 0.2761,
+    "soak_unpaused12_pkg_w_mean": 143.67,
+    "soak_unpaused12_psys_w_mean": 268.79,
+    "soak_unpaused12_scaling_sent_x": 2.6642,
+    "soak_unpaused12_sent_per_s_mean": 618.6,
+    "soak_unpaused12_temp_peak_c": 67.0,
+    "soak_whole_window_30b_scaling_sent_x": 1.7849,
+    "voided_raw_fields": [
+      "soak30.summary.sustained_scaling_tok_x_vs_1node_repeats",
+      "h_d5_1_evaluation.soak30_scaling_tok_x",
+      "soak30.summary.llm_tok_per_s_wall",
+      "soak30.summary.j_per_tok_gross_psys_mean",
+      "soak30.summary.first5_vs_last5.tok_drift_pct",
+      "soak30.summary.linear_slope_per_min.tok_per_s_per_min",
+      "idle_baseline",
+      "*_inc_psys"
+    ]
+  },
+  "supersedes": "EXP_D5A_TRIAD_SOAK30",
+  "thermal_energy_telemetry": "121x 15s PowerGuard polls: ups_unit_b 79-96% (med 85%), circuit_a missing 12/121, circuit_b missing 2/121, maxT 43-69C (<85C); 11 pauses (5 UPS>=90%, 6 fail-closed missing host telemetry); PL1=45.00W/node steady-state (55-58C)",
+  "timestamp_utc": "2026-12-21T06:12:00Z"
+}

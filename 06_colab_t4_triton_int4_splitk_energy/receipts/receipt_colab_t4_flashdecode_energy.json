@@ -1,0 +1,266 @@
+{
+  "schema": "boylenet.silicon.colab_t4_flashdecode_energy.v1",
+  "provenance": "MEASURED_CLOUD_GPU_COLAB_A_T4",
+  "timestamp_utc": "2026-12-25T07:10:13Z",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "sm_count": 40,
+    "torch_version": "2.14.1+cu130",
+    "triton_version": "3.8.0"
+  },
+  "gqa_splitk_sweep": [
+    {
+      "bh": 8,
+      "head_dim": 128,
+      "seq_len": 4096,
+      "fp16_sdpa_ms": 0.4523,
+      "fp16_kv_bytes_mb": 16.0,
+      "int8_kv_bytes_mb": 8.12,
+      "int4_kv_bytes_mb": 4.12,
+      "splits": {
+        "1": {
+          "active_ctas": 8,
+          "int8_ms": 0.4366,
+          "int8_speedup_vs_fp16": 1.036,
+          "int8_eff_fp16_gbps": 38.4,
+          "int8_rmse": 6e-05,
+          "int4_ms": 0.6435,
+          "int4_speedup_vs_fp16": 0.703,
+          "int4_eff_fp16_gbps": 26.1,
+          "int4_rmse": 0.0012
+        },
+        "4": {
+          "active_ctas": 32,
+          "int8_ms": 0.1203,
+          "int8_speedup_vs_fp16": 3.76,
+          "int8_eff_fp16_gbps": 139.5,
+          "int8_rmse": 6e-05,
+          "int4_ms": 0.1747,
+          "int4_speedup_vs_fp16": 2.589,
+          "int4_eff_fp16_gbps": 96.0,
+          "int4_rmse": 0.0012
+        },
+        "8": {
+          "active_ctas": 64,
+          "int8_ms": 0.081,
+          "int8_speedup_vs_fp16": 5.584,
+          "int8_eff_fp16_gbps": 207.1,
+          "int8_rmse": 6e-05,
+          "int4_ms": 0.1182,
+          "int4_speedup_vs_fp16": 3.828,
+          "int4_eff_fp16_gbps": 142.0,
+          "int4_rmse": 0.0012
+        },
+        "16": {
+          "active_ctas": 128,
+          "int8_ms": 0.0665,
+          "int8_speedup_vs_fp16": 6.804,
+          "int8_eff_fp16_gbps": 252.4,
+          "int8_rmse": 6e-05,
+          "int4_ms": 0.0988,
+          "int4_speedup_vs_fp16": 4.579,
+          "int4_eff_fp16_gbps": 169.8,
+          "int4_rmse": 0.0012
+        }
+      }
+    },
+    {
+      "bh": 8,
+      "head_dim": 128,
+      "seq_len": 16384,
+      "fp16_sdpa_ms": 2.1249,
+      "fp16_kv_bytes_mb": 64.0,
+      "int8_kv_bytes_mb": 32.5,
+      "int4_kv_bytes_mb": 16.5,
+      "splits": {
+        "1": {
+          "active_ctas": 8,
+          "int8_ms": 1.7131,
+          "int8_speedup_vs_fp16": 1.24,
+          "int8_eff_fp16_gbps": 39.2,
+          "int8_rmse": 3e-05,
+          "int4_ms": 2.2051,
+          "int4_speedup_vs_fp16": 0.964,
+          "int4_eff_fp16_gbps": 30.4,
+          "int4_rmse": 0.0006
+        },
+        "4": {
+          "active_ctas": 32,
+          "int8_ms": 0.2038,
+          "int8_speedup_vs_fp16": 10.424,
+          "int8_eff_fp16_gbps": 329.2,
+          "int8_rmse": 3e-05,
+          "int4_ms": 0.3065,
+          "int4_speedup_vs_fp16": 6.932,
+          "int4_eff_fp16_gbps": 218.9,
+          "int4_rmse": 0.0006
+        },
+        "8": {
+          "active_ctas": 64,
+          "int8_ms": 0.1374,
+          "int8_speedup_vs_fp16": 15.467,
+          "int8_eff_fp16_gbps": 488.5,
+          "int8_rmse": 3e-05,
+          "int4_ms": 0.1901,
+          "int4_speedup_vs_fp16": 11.181,
+          "int4_eff_fp16_gbps": 353.1,
+          "int4_rmse": 0.0006
+        },
+        "16": {
+          "active_ctas": 128,
+          "int8_ms": 0.1376,
+          "int8_speedup_vs_fp16": 15.441,
+          "int8_eff_fp16_gbps": 487.7,
+          "int8_rmse": 3e-05,
+          "int4_ms": 0.1417,
+          "int4_speedup_vs_fp16": 15.001,
+          "int4_eff_fp16_gbps": 473.8,
+          "int4_rmse": 0.0006
+        }
+      }
+    },
+    {
+      "bh": 8,
+      "head_dim": 128,
+      "seq_len": 32768,
+      "fp16_sdpa_ms": 1.9643,
+      "fp16_kv_bytes_mb": 128.0,
+      "int8_kv_bytes_mb": 65.0,
+      "int4_kv_bytes_mb": 33.0,
+      "splits": {
+        "1": {
+          "active_ctas": 8,
+          "int8_ms": 1.5188,
+          "int8_speedup_vs_fp16": 1.293,
+          "int8_eff_fp16_gbps": 88.4,
+          "int8_rmse": 2e-05,
+          "int4_ms": 2.299,
+          "int4_speedup_vs_fp16": 0.854,
+          "int4_eff_fp16_gbps": 58.4,
+          "int4_rmse": 0.00042
+        },
+        "4": {
+          "active_ctas": 32,
+          "int8_ms": 0.3674,
+          "int8_speedup_vs_fp16": 5.346,
+          "int8_eff_fp16_gbps": 365.3,
+          "int8_rmse": 2e-05,
+          "int4_ms": 0.5584,
+          "int4_speedup_vs_fp16": 3.518,
+          "int4_eff_fp16_gbps": 240.3,
+          "int4_rmse": 0.00042
+        },
+        "8": {
+          "active_ctas": 64,
+          "int8_ms": 0.2596,
+          "int8_speedup_vs_fp16": 7.568,
+          "int8_eff_fp16_gbps": 517.1,
+          "int8_rmse": 2e-05,
+          "int4_ms": 0.364,
+          "int4_speedup_vs_fp16": 5.396,
+          "int4_eff_fp16_gbps": 368.7,
+          "int4_rmse": 0.00042
+        },
+        "16": {
+          "active_ctas": 128,
+          "int8_ms": 0.2642,
+          "int8_speedup_vs_fp16": 7.435,
+          "int8_eff_fp16_gbps": 508.0,
+          "int8_rmse": 2e-05,
+          "int4_ms": 0.3047,
+          "int4_speedup_vs_fp16": 6.447,
+          "int4_eff_fp16_gbps": 440.5,
+          "int4_rmse": 0.00042
+        }
+      }
+    },
+    {
+      "bh": 8,
+      "head_dim": 128,
+      "seq_len": 65536,
+      "fp16_sdpa_ms": 4.0015,
+      "fp16_kv_bytes_mb": 256.0,
+      "int8_kv_bytes_mb": 130.0,
+      "int4_kv_bytes_mb": 66.0,
+      "splits": {
+        "1": {
+          "active_ctas": 8,
+          "int8_ms": 2.8085,
+          "int8_speedup_vs_fp16": 1.425,
+          "int8_eff_fp16_gbps": 95.6,
+          "int8_rmse": 2e-05,
+          "int4_ms": 4.2616,
+          "int4_speedup_vs_fp16": 0.939,
+          "int4_eff_fp16_gbps": 63.0,
+          "int4_rmse": 0.0003
+        },
+        "4": {
+          "active_ctas": 32,
+          "int8_ms": 0.7183,
+          "int8_speedup_vs_fp16": 5.571,
+          "int8_eff_fp16_gbps": 373.7,
+          "int8_rmse": 2e-05,
+          "int4_ms": 1.1944,
+          "int4_speedup_vs_fp16": 3.35,
+          "int4_eff_fp16_gbps": 224.7,
+          "int4_rmse": 0.0003
+        },
+        "8": {
+          "active_ctas": 64,
+          "int8_ms": 0.5129,
+          "int8_speedup_vs_fp16": 7.802,
+          "int8_eff_fp16_gbps": 523.4,
+          "int8_rmse": 2e-05,
+          "int4_ms": 0.8253,
+          "int4_speedup_vs_fp16": 4.848,
+          "int4_eff_fp16_gbps": 325.2,
+          "int4_rmse": 0.0003
+        },
+        "16": {
+          "active_ctas": 128,
+          "int8_ms": 0.5275,
+          "int8_speedup_vs_fp16": 7.586,
+          "int8_eff_fp16_gbps": 508.9,
+          "int8_rmse": 2e-05,
+          "int4_ms": 0.6445,
+          "int4_speedup_vs_fp16": 6.208,
+          "int4_eff_fp16_gbps": 416.5,
+          "int4_rmse": 0.0003
+        }
+      }
+    }
+  ],
+  "energy_65k_gqa8_per_layer": {
+    "fp16_sdpa": {
+      "iters": 841,
+      "elapsed_s": 3.0243,
+      "ms_per_call": 3.5961,
+      "avg_board_power_w": 59.99,
+      "power_samples": 17,
+      "mj_per_call": 215.7115,
+      "avg_temp_c": 52.9,
+      "avg_sm_mhz": 1575.9
+    },
+    "triton_splitk8_int8": {
+      "iters": 3416,
+      "elapsed_s": 2.1193,
+      "ms_per_call": 0.6204,
+      "avg_board_power_w": 67.04,
+      "power_samples": 12,
+      "mj_per_call": 41.5937,
+      "avg_temp_c": 55.1,
+      "avg_sm_mhz": 1128.8
+    },
+    "triton_splitk8_int4": {
+      "iters": 2843,
+      "elapsed_s": 2.1965,
+      "ms_per_call": 0.7726,
+      "avg_board_power_w": 66.43,
+      "power_samples": 13,
+      "mj_per_call": 51.3234,
+      "avg_temp_c": 56.2,
+      "avg_sm_mhz": 1360.4
+    }
+  },
+  "receipt_sha256": "3982a46262592464cac7f931b146f85e790c8993bf4ebfdd5378c46329814496"
+}

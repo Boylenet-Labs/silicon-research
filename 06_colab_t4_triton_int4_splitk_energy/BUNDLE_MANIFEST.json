@@ -1,0 +1,152 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-06-CLOUD-T4-TRITON-INT4-SPLITK-ENERGY",
+  "title": "Cloud Tesla T4 (SM75) Fused Triton INT8/Packed-INT4 65K Crossover, Split-K GQA FlashDecoding (15.47x) & Live Board Energy (-80.7% mJ/tok)",
+  "generated_utc": "2026-12-25T07:25:00Z",
+  "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPTS",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero account IDs or credit balances, zero raw or reversible hardware serials, zero secrets."
+  },
+  "cross_references": {
+    "unfused_dequant_tax_bundle": "../05_colab_t4_sm75_roofline_kv_specdec/BUNDLE_MANIFEST.json",
+    "turing_prefill_bundle": "../01_turing_flash_attention_sm75/BUNDLE_MANIFEST.json",
+    "power_meter_boundary": "All wattage and mJ/call metrics in this bundle come from GPU board telemetry via nvidia-smi (power.draw), NOT external AC wall-meter instrumentation."
+  },
+  "hardware_and_software": {
+    "gpu": "NVIDIA Tesla T4 (Turing SM 7.5, 40 SMs, 14,912.7 MiB usable VRAM, 70 W board TDP, 320 GB/s spec GDDR6)",
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "python": "3.13.18"
+  },
+  "raw_receipts": [
+    {
+      "filename": "receipt_colab_t4_triton_power.json",
+      "bundled_path": "receipts/receipt_colab_t4_triton_power.json",
+      "bytes": 2815,
+      "sha256": "fa52026c02b1c39bbdd9f459e4a4609416bea8950f419cff52f427874b177679",
+      "original_private_archive_sha256": "fa52026c02b1c39bbdd9f459e4a4609416bea8950f419cff52f427874b177679",
+      "embedded_receipt_sha256": "0140bf5f0c30f08eb12f88d8159ae1e10f151052f136595940764461e94df078",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "role": "fused_triton_int8_k_dot_gemm_power_moe_routing_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T06:53:01Z",
+      "receipt_schema": "boylenet.silicon.colab_triton_power_benchmark.v1",
+      "notes": "Verbatim untouched cloud T4 receipt: fused Triton INT8 single-K dot product (bh=64, D=128) hits 257.76 GB/s physical BW (S=8192), up to 11.460x vs FP16 bmm (S=4096) and 21.501x vs unfused INT8; sustained 4096^3 FP16 GEMM 22.008 TFLOPS at 63.74 W mean board power (0.3453 TFLOPS/W; post-kernel uncooled idle_power_w=68.82 W disclosed); eager top-1 MoE Zipf-hot4 vs Uniform-64 = 1.2356 vs 2.4687 ms (1.998x)."
+    },
+    {
+      "filename": "receipt_colab_t4_triton_int4.json",
+      "bundled_path": "receipts/receipt_colab_t4_triton_int4.json",
+      "bytes": 2420,
+      "sha256": "dd87e2ce26e4b9c888500f3ec4d647a747e12f6e488751d735450bde26effbbd",
+      "original_private_archive_sha256": "dd87e2ce26e4b9c888500f3ec4d647a747e12f6e488751d735450bde26effbbd",
+      "embedded_receipt_sha256": "34cf54d9cfd629ba9e1eac8dd9381cc94579bd378b3bbb0d607a399f60ab4da9",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "role": "fused_triton_packed_int4_vs_int8_65k_crossover_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T06:55:29Z",
+      "receipt_schema": "boylenet.silicon.colab_triton_int4_kv_benchmark.v1",
+      "notes": "Verbatim untouched cloud T4 receipt: single-K dot product (bh=32, D=128, S=4096..65536). Packed-INT4 (group=32) trails fused INT8 at S<=32768 (0.532x-0.923x) due to bit-unpacking ALU overhead, then crosses over at S=65536 (0.9086 vs 1.0727 ms = 1.181x faster than INT8, 5.427x vs FP16, 590.90 GB/s FP16-equiv / 170.81 GB/s physical, -71.88% K-cache VRAM 536.87->150.99 MB [1,073.74->301.99 MB K+V])."
+    },
+    {
+      "filename": "receipt_colab_t4_flashdecode_energy.json",
+      "bundled_path": "receipts/receipt_colab_t4_flashdecode_energy.json",
+      "bytes": 7440,
+      "sha256": "162120f6d1b26594ef963e44d0ffed549054eb50d361f4b1459241e77a551b50",
+      "original_private_archive_sha256": "162120f6d1b26594ef963e44d0ffed549054eb50d361f4b1459241e77a551b50",
+      "embedded_receipt_sha256": "3982a46262592464cac7f931b146f85e790c8993bf4ebfdd5378c46329814496",
+      "embedded_digest_mode": "canonical_default_separators_json",
+      "redacted_fields": [],
+      "role": "splitk_gqa_flashdecoding_and_board_energy_receipt",
+      "evidence_class": "MEASURED_CLOUD_GPU_COLAB_A_T4",
+      "receipt_timestamp_utc": "2026-12-25T07:10:13Z",
+      "receipt_schema": "boylenet.silicon.colab_t4_flashdecode_energy.v1",
+      "notes": "Verbatim untouched cloud T4 receipt: full K+V online-softmax Split-K FlashDecoding (bh=8, D=128, T_q=1, S=4096..65536, Split-K in {1,4,8,16}) + threaded nvidia-smi board power at S=65536 Split-K=8. Unlocks 40-SM saturation: up to 15.467x INT8 vs FP16 SDPA (S=16384 Split-K=8, 0.1374 vs 2.1249 ms, 488.5 GB/s FP16-equiv, RMSE 3e-5) and 523.4 GB/s at S=65536 (7.802x). Live board energy per layer-call at S=65536 drops from 215.7115 mJ (FP16) to 41.5937 mJ (Split-K=8 INT8: 5.186x lower energy, -80.72% Joules) and 51.3234 mJ (Split-K=8 INT4: 4.203x lower, -76.21% Joules)."
+    }
+  ],
+  "companion_benchmarks": [
+    {
+      "filename": "silicon_colab_t4_triton_power.py",
+      "bundled_path": "bench/silicon_colab_t4_triton_power.py",
+      "bytes": 11210,
+      "sha256": "e9ded4b7c006580b352b0df38878e3fe9d35d0b7391c7e3f36e2347056053b13",
+      "role": "triton_int8_power_moe_benchmark_harness",
+      "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
+      "notes": "Benchmark script that produced receipt_colab_t4_triton_power.json (comments clarified, exceptions narrowed, and ruff-formatted post-capture; zero algorithmic changes)."
+    },
+    {
+      "filename": "silicon_colab_t4_triton_int4.py",
+      "bundled_path": "bench/silicon_colab_t4_triton_int4.py",
+      "bytes": 8422,
+      "sha256": "4f74a73b78fe520d3b61ef67cde01b3b225c909b6c66f8da1e4ee8028eb0d4bc",
+      "role": "triton_packed_int4_crossover_benchmark_harness",
+      "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
+      "notes": "Benchmark script that produced receipt_colab_t4_triton_int4.json (docstring clarified & ruff-formatted post-capture; zero algorithmic changes)."
+    },
+    {
+      "filename": "bench_t4_flashdecode_energy.py",
+      "bundled_path": "bench/bench_t4_flashdecode_energy.py",
+      "bytes": 20437,
+      "sha256": "a0ffc7a01bfa55daec5bac8e5428e4e5093abea4fd6c902cff6dea26683c5d0d",
+      "role": "splitk_gqa_flashdecode_energy_benchmark_harness",
+      "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
+      "notes": "Benchmark script that produced receipt_colab_t4_flashdecode_energy.json (docstring scrubbed/clarified, loop closures explicitly bound for lint hygiene, and ruff-formatted post-capture; zero algorithmic changes)."
+    }
+  ],
+  "headline_verified_metrics": {
+    "triton_int8_k_dot_peak_physical_gbps_s8192": 257.76,
+    "triton_int8_k_dot_max_speedup_vs_fp16_s4096": 11.46,
+    "triton_int8_k_dot_max_speedup_vs_unfused_s4096": 21.501,
+    "gemm_sustained_tflops_4096": 22.008,
+    "gemm_mean_board_power_w": 63.74,
+    "gemm_tflops_per_watt": 0.3453,
+    "moe_zipf_vs_uniform_eager_speedup_x": 1.998,
+    "int4_65k_crossover_k_dot": {
+      "seq_len": 65536,
+      "bh": 32,
+      "triton_i4_ms": 0.9086,
+      "triton_i8_ms": 1.0727,
+      "fp16_ms": 4.9312,
+      "i4_vs_i8_speedup": 1.181,
+      "i4_vs_fp16_speedup": 5.427,
+      "i4_fp16_equiv_gbps": 590.9,
+      "i4_physical_gbps": 170.81,
+      "k_only_vram_fp16_mb": 536.87,
+      "k_only_vram_i4_mb": 150.99,
+      "vram_savings_pct": 71.88
+    },
+    "splitk_gqa_flashdecode_peak": {
+      "bh": 8,
+      "seq_len_peak_speedup": 16384,
+      "split_k": 8,
+      "int8_ms": 0.1374,
+      "fp16_sdpa_ms": 2.1249,
+      "int8_speedup_vs_fp16": 15.467,
+      "int8_eff_fp16_gbps_s16384": 488.5,
+      "int8_eff_fp16_gbps_s65536": 523.4,
+      "int8_rmse_s16384": 3e-05
+    },
+    "board_energy_65k_gqa8_per_layer": {
+      "fp16_sdpa_mj_per_call": 215.7115,
+      "fp16_sdpa_avg_w": 59.99,
+      "triton_splitk8_int8_mj_per_call": 41.5937,
+      "triton_splitk8_int8_avg_w": 67.04,
+      "int8_energy_reduction_ratio_x": 5.186,
+      "int8_energy_reduction_pct": -80.72,
+      "triton_splitk8_int4_mj_per_call": 51.3234,
+      "triton_splitk8_int4_avg_w": 66.43,
+      "int4_energy_reduction_ratio_x": 4.203,
+      "int4_energy_reduction_pct": -76.21
+    }
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md",
+    "DRAFT_PAPER_SECTION.md"
+  ]
+}
