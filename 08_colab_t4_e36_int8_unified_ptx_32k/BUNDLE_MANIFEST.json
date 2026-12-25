@@ -1,0 +1,348 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-08-CLOUD-T4-E36-INT8-UNIFIED-PTX-32K",
+  "title": "Cloud Tesla T4 (SM75) SILICON E36-INT8 Unified PTX mma.sync.m16n8k8 + ldmatrix 32K Decoder Layer: 60/60 Primary Paired Wins (5.960x vs E35, 4.878x vs Shared FP16, 9.381x vs FP16 Baseline, 0.6644 ms M=16 Attention)",
+  "generated_utc": "2026-12-25T15:15:00Z",
+  "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPT_AND_60_OF_60_PAIRED_WINS",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero account IDs or credit balances, zero raw or reversible hardware serials, zero secrets.",
+    "selection_policy": "The complete live E36-INT8 head-to-head receipt (all 3 seeds x 5 M x 2 regimes x 4 arms = 120 arm trials, 240 randomized forward+reverse blocks, 119,199 timed iterations) and the exact self-contained benchmark script that produced it are bundled verbatim and byte-identical. Every regime x M row and every disclosed caveat (burn-in non-steady temperature, 237/240 sw_power_cap blocks, and M=4 raw NVML counter sensitivity) is tabulated without omission."
+  },
+  "cross_references": {
+    "hardware_ceiling_bundle": "../05_colab_t4_sm75_roofline_kv_specdec/BUNDLE_MANIFEST.json",
+    "triton_splitk_predecessor_bundle": "../06_colab_t4_triton_int4_splitk_energy/BUNDLE_MANIFEST.json",
+    "dual_regime_predecessor_bundle": "../07_colab_t4_all_cuda_32k_dual_regime/BUNDLE_MANIFEST.json",
+    "power_meter_boundary": "All energy (mJ/tok) and power (W) metrics come from NVIDIA NVML total-energy-counter GPU board telemetry (idle draw included), NOT external AC wall-meter instrumentation. fleet_watt_credit_w is strictly 0.0 W.",
+    "projection_disclosure": "All *_32L figures (tok/s and mJ/tok) extrapolate one measured layer x 32, not a 32-layer model run. tok/s counts all M draft tokens per pass (verification throughput), excluding the draft model and any rejected tokens.",
+    "scope_disclosure": "Single-T4 synthetic 32K layer benchmark; omits RMSNorm, RoPE, and KV-cache append; quantized layer error includes W4A16 weight quantization error. Because E36 changes MMA shape, SMEM swizzle layout, warp-shuffle softmax, split count, 64 KB SMEM carveout, and single-pass KV sharing together, this single run cannot attribute the speedup to any one change alone.",
+    "thermal_and_energy_sensitivity_disclosure": "The 45.1 s burn-in warmed the GPU from 52 C to 68 C without reaching steady temperature (reached_steady_temperature: false), and 237/240 timed blocks observed sw_power_cap (0/240 blocks observed thermal slowdown flags). Substituting raw NVML counter deltas for edge-aligned energy turns M=4 layer vs e35_hybrid (1.258x geomean) into a TIE against its 27.23% raw-counter block noise margin, although E36 still uses less measured energy on all 3 seeds (min seed ratio 1.233x).",
+    "self_seal_and_gpu_hash_disclosure": "The embedded receipt_sha256 self-seal verifies internal canonical-JSON integrity, not cryptographic GPU execution attestation. hardware.gpu_uuid_sha8 ('d4cde0ce') is an irreversible 32-bit truncated SHA-256 prefix of an ephemeral cloud Tesla T4 UUID."
+  },
+  "hardware_and_software": {
+    "gpu": "NVIDIA Tesla T4 (Turing SM 7.5, compute_capability [7, 5], 40 SMs, 15,360 MiB VRAM, 70.0 W board TDP limit)",
+    "driver": "580.82.07",
+    "cuda": "13.0",
+    "nvcc": "V13.0.88",
+    "nvcc_flags": [
+      "-O3",
+      "--use_fast_math",
+      "-arch=sm_75",
+      "--ptxas-options=-v"
+    ],
+    "nvcc_compile_s": 5.998,
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "python": "3.13.18",
+    "sdpa_backend": "mem_efficient",
+    "energy_source": "nvml_total_energy_counter",
+    "model_config": {
+      "arch": "Llama-3-8B-shaped decode layer, synthetic weights and KV cache",
+      "d_model": 4096,
+      "h_q": 32,
+      "h_kv": 8,
+      "head_dim": 128,
+      "d_ff": 14336,
+      "seq_len": 32768
+    },
+    "draft_token_counts": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "seeds": [
+      3601,
+      7717,
+      90210
+    ],
+    "blocks_per_arm_per_seed": 2,
+    "provenance": "MEASURED_CLOUD_COLAB_HARDWARE"
+  },
+  "raw_receipts": [
+    {
+      "filename": "e36_validated_vs_e35_and_fp16_32k_receipt.json",
+      "bundled_path": "receipts/e36_validated_vs_e35_and_fp16_32k_receipt.json",
+      "bytes": 552906,
+      "sha256": "089063c7be4ea4cd6ccc7f2cf5d23b25dffbe542969dc93b5e10b7ac2b33a41c",
+      "original_private_archive_sha256": "089063c7be4ea4cd6ccc7f2cf5d23b25dffbe542969dc93b5e10b7ac2b33a41c",
+      "embedded_receipt_sha256": "79d648061361d4a3f9891f9606065961a8fedf7f94a4aa541c99b36c46df258a",
+      "embedded_digest_mode": "canonical_compact_json",
+      "recorded_script_sha256": "ae8772bac77cddaddad244ed0a80555df37cff6ca34a0ea6c6a769153c415068",
+      "recorded_cuda_source_sha256": "ec5288c42f25fa4ff56eebb00fed6a1c9e506328ae6618cbce64c3c24413f264",
+      "redacted_fields": [],
+      "public_release_changes": "None; receipt is byte-identical to the archived live Tesla T4 capture (zero private strings present).",
+      "role": "e36_int8_vs_e35_and_fp16_32k_head_to_head_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "started_utc": "2026-12-25T13:49:47Z",
+      "finished_utc": "2026-12-25T13:55:03Z",
+      "receipt_schema": "boylenet.silicon.e36.validated_vs_e35_and_fp16_32k.v1",
+      "experiment_id": "SILICON-E36-INT8-VS-E35-AND-FP16-32K-M1-TO-M16",
+      "notes": "Verbatim untouched cloud T4 receipt (simulation_only: false, fleet_watt_credit_w: 0.0, verdict: E36_BEATS_E35_AND_FP16). 60/60 primary paired wins (0 ties, 0 losses) across {attention, layer} x M={1,2,4,8,16} x {e35_hybrid, fp16_gqa_shared} x {wall_ms, event_ms, mj_per_tok_32L} plus 30/30 secondary wins vs fp16_baseline across 3 seeds x 2 reverse-ordered blocks (240 blocks, 119,199 timed iterations)."
+    }
+  ],
+  "companion_benchmark": {
+    "filename": "e36_validated_vs_e35_and_fp16_32k.py",
+    "bundled_path": "scripts/e36_validated_vs_e35_and_fp16_32k.py",
+    "bytes": 118543,
+    "sha256": "ae8772bac77cddaddad244ed0a80555df37cff6ca34a0ea6c6a769153c415068",
+    "original_private_archive_sha256": "ae8772bac77cddaddad244ed0a80555df37cff6ca34a0ea6c6a769153c415068",
+    "embedded_cuda_source_sha256": "ec5288c42f25fa4ff56eebb00fed6a1c9e506328ae6618cbce64c3c24413f264",
+    "role": "self_contained_e36_vs_e35_and_fp16_32k_benchmark_and_cpu_self_test",
+    "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
+    "notes": "Verbatim untouched CUDA/Triton/PyTorch benchmark harness that produced receipts/e36_validated_vs_e35_and_fp16_32k_receipt.json. Preserved byte-for-byte (not reformatted post-capture) so its SHA-256 matches receipt.script_sha256 (ae8772ba...) and its AST-extracted CUDA_SRC matches receipt.cuda_source_sha256 (ec5288c4...). Also supports offline CPU-only verification via --self-test (zero GPU/torch required)."
+  },
+  "companion_analyzer": {
+    "filename": "sm75_e36_int8_validator.py",
+    "repo_relative_path": "src/silicon_research/sm75_e36_int8_validator.py",
+    "bytes": 121790,
+    "sha256": "7e141cf0d8d49a0aaadd1dadbc12ab679b4410d7719d3aa78e81191f5314d6a7",
+    "role": "offline_e36_int8_receipt_validator_and_60_of_60_win_rederiver",
+    "evidence_class": "PURE_STDLIB_ANALYSIS_TOOL",
+    "test_suite": "tests/test_sm75_e36_int8_validator.py",
+    "notes": "Standalone pure-standard-library, zero-assert (-O-safe) validator. Verifies receipt file SHA-256, canonical receipt_sha256 self-seal, benchmark script SHA-256 and AST-extracted CUDA_SRC SHA-256, deterministic block_order schedule, spill-free ptxas/kernel_facts, all positive/short-context/pre-timing/negative controls, and independently re-derives every trial from its 2 raw blocks, every summary spread from its 3 raw trials, and all 60/60 primary + 30/30 secondary paired wins."
+  },
+  "headline_verified_metrics": {
+    "verdict": "E36_BEATS_E35_AND_FP16",
+    "simulation_only": false,
+    "fleet_watt_credit_w": 0.0,
+    "primary_wins": 60,
+    "primary_cells_total": 60,
+    "primary_ties": 0,
+    "primary_losses": 0,
+    "secondary_fp16_baseline_wins": 30,
+    "secondary_fp16_baseline_total": 30,
+    "total_arm_trials": 120,
+    "total_blocks": 240,
+    "total_timed_iterations": 119199,
+    "min_primary_ci95_lo": 1.189332,
+    "max_wall_vs_event_gap_pct": 0.312143,
+    "attention_by_m": {
+      "1": {
+        "e36_wall_ms": 0.3762,
+        "e35_wall_ms": 1.2828,
+        "fp16_gqa_shared_wall_ms": 1.8345,
+        "fp16_baseline_wall_ms": 2.8904,
+        "wall_vs_e35_x": 3.41,
+        "wall_vs_fp16_gqa_x": 4.878,
+        "wall_vs_fp16_base_x": 7.685,
+        "mj_vs_e35_x": 3.369,
+        "mj_vs_fp16_gqa_x": 4.971,
+        "e36_tok_s_32L": 83.13,
+        "e36_mj_per_tok_32L": 807.4,
+        "e36_eff_bw_gb_s": 181.31,
+        "e36_worst_cosine": 0.999977
+      },
+      "2": {
+        "e36_wall_ms": 0.399,
+        "e35_wall_ms": 1.09,
+        "fp16_gqa_shared_wall_ms": 1.8515,
+        "fp16_baseline_wall_ms": 2.9082,
+        "wall_vs_e35_x": 2.732,
+        "wall_vs_fp16_gqa_x": 4.641,
+        "wall_vs_fp16_base_x": 7.29,
+        "mj_vs_e35_x": 2.769,
+        "mj_vs_fp16_gqa_x": 4.799,
+        "e36_tok_s_32L": 156.72,
+        "e36_mj_per_tok_32L": 422.54,
+        "e36_eff_bw_gb_s": 170.91,
+        "e36_worst_cosine": 0.999977
+      },
+      "4": {
+        "e36_wall_ms": 0.4158,
+        "e35_wall_ms": 1.1043,
+        "fp16_gqa_shared_wall_ms": 1.8677,
+        "fp16_baseline_wall_ms": 2.9229,
+        "wall_vs_e35_x": 2.657,
+        "wall_vs_fp16_gqa_x": 4.493,
+        "wall_vs_fp16_base_x": 7.031,
+        "mj_vs_e35_x": 2.684,
+        "mj_vs_fp16_gqa_x": 4.68,
+        "e36_tok_s_32L": 300.78,
+        "e36_mj_per_tok_32L": 220.74,
+        "e36_eff_bw_gb_s": 164.0,
+        "e36_worst_cosine": 0.999974
+      },
+      "8": {
+        "e36_wall_ms": 0.4988,
+        "e35_wall_ms": 2.1414,
+        "fp16_gqa_shared_wall_ms": 1.8958,
+        "fp16_baseline_wall_ms": 2.9466,
+        "wall_vs_e35_x": 4.295,
+        "wall_vs_fp16_gqa_x": 3.802,
+        "wall_vs_fp16_base_x": 5.909,
+        "mj_vs_e35_x": 4.317,
+        "mj_vs_fp16_gqa_x": 3.886,
+        "e36_tok_s_32L": 501.58,
+        "e36_mj_per_tok_32L": 133.18,
+        "e36_eff_bw_gb_s": 136.74,
+        "e36_worst_cosine": 0.999976
+      },
+      "16": {
+        "e36_wall_ms": 0.6644,
+        "e35_wall_ms": 3.9585,
+        "fp16_gqa_shared_wall_ms": 2.0167,
+        "fp16_baseline_wall_ms": 2.9988,
+        "wall_vs_e35_x": 5.96,
+        "wall_vs_fp16_gqa_x": 3.037,
+        "wall_vs_fp16_base_x": 4.515,
+        "mj_vs_e35_x": 6.029,
+        "mj_vs_fp16_gqa_x": 3.117,
+        "e36_tok_s_32L": 753.21,
+        "e36_mj_per_tok_32L": 88.21,
+        "e36_eff_bw_gb_s": 102.67,
+        "e36_worst_cosine": 0.999976
+      }
+    },
+    "layer_by_m": {
+      "1": {
+        "e36_wall_ms": 1.2171,
+        "e35_wall_ms": 2.1174,
+        "fp16_gqa_shared_wall_ms": 3.9511,
+        "fp16_baseline_wall_ms": 11.4169,
+        "wall_vs_e35_x": 1.739,
+        "wall_vs_fp16_gqa_x": 3.247,
+        "wall_vs_fp16_base_x": 9.381,
+        "mj_vs_e35_x": 1.762,
+        "mj_vs_fp16_gqa_x": 3.271,
+        "e36_tok_s_32L": 25.69,
+        "e36_mj_per_tok_32L": 2573.39,
+        "e36_eff_bw_gb_s": 148.47,
+        "e36_worst_cosine": 0.996151
+      },
+      "2": {
+        "e36_wall_ms": 1.8933,
+        "e35_wall_ms": 2.4304,
+        "fp16_gqa_shared_wall_ms": 4.0086,
+        "fp16_baseline_wall_ms": 11.4231,
+        "wall_vs_e35_x": 1.284,
+        "wall_vs_fp16_gqa_x": 2.118,
+        "wall_vs_fp16_base_x": 6.034,
+        "mj_vs_e35_x": 1.288,
+        "mj_vs_fp16_gqa_x": 2.137,
+        "e36_tok_s_32L": 33.02,
+        "e36_mj_per_tok_32L": 2006.79,
+        "e36_eff_bw_gb_s": 95.42,
+        "e36_worst_cosine": 0.996476
+      },
+      "4": {
+        "e36_wall_ms": 1.9864,
+        "e35_wall_ms": 2.5008,
+        "fp16_gqa_shared_wall_ms": 4.0703,
+        "fp16_baseline_wall_ms": 11.5304,
+        "wall_vs_e35_x": 1.26,
+        "wall_vs_fp16_gqa_x": 2.05,
+        "wall_vs_fp16_base_x": 5.807,
+        "mj_vs_e35_x": 1.245,
+        "mj_vs_fp16_gqa_x": 2.025,
+        "e36_tok_s_32L": 63.0,
+        "e36_mj_per_tok_32L": 1064.55,
+        "e36_eff_bw_gb_s": 91.03,
+        "e36_worst_cosine": 0.996436
+      },
+      "8": {
+        "e36_wall_ms": 2.1478,
+        "e35_wall_ms": 3.5795,
+        "fp16_gqa_shared_wall_ms": 4.1365,
+        "fp16_baseline_wall_ms": 11.5336,
+        "wall_vs_e35_x": 1.667,
+        "wall_vs_fp16_gqa_x": 1.926,
+        "wall_vs_fp16_base_x": 5.37,
+        "mj_vs_e35_x": 1.675,
+        "mj_vs_fp16_gqa_x": 1.927,
+        "e36_tok_s_32L": 116.43,
+        "e36_mj_per_tok_32L": 571.86,
+        "e36_eff_bw_gb_s": 84.12,
+        "e36_worst_cosine": 0.996495
+      },
+      "16": {
+        "e36_wall_ms": 2.4636,
+        "e35_wall_ms": 5.6094,
+        "fp16_gqa_shared_wall_ms": 4.3548,
+        "fp16_baseline_wall_ms": 11.9498,
+        "wall_vs_e35_x": 2.278,
+        "wall_vs_fp16_gqa_x": 1.768,
+        "wall_vs_fp16_base_x": 4.852,
+        "mj_vs_e35_x": 2.283,
+        "mj_vs_fp16_gqa_x": 1.79,
+        "e36_tok_s_32L": 203.11,
+        "e36_mj_per_tok_32L": 324.56,
+        "e36_eff_bw_gb_s": 73.37,
+        "e36_worst_cosine": 0.996494
+      }
+    },
+    "kernel_facts": {
+      "shared_bytes": 16640,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "local_bytes": 0,
+      "kv_passes_all_m": 1,
+      "templates": {
+        "M=1,2,4": {
+          "kernel": "e36<1,4> 3/SM",
+          "registers": 160,
+          "max_blocks_per_sm": 3,
+          "num_splits": 15,
+          "ctas": 120,
+          "waves": 1.0
+        },
+        "M=8": {
+          "kernel": "e36<2,2> 3/SM",
+          "registers": 161,
+          "max_blocks_per_sm": 3,
+          "num_splits": 15,
+          "ctas": 120,
+          "waves": 1.0
+        },
+        "M=16": {
+          "kernel": "e36<4,1> 2/SM",
+          "registers": 194,
+          "max_blocks_per_sm": 2,
+          "num_splits": 10,
+          "ctas": 80,
+          "waves": 1.0
+        }
+      }
+    },
+    "controls": {
+      "positive_controls_pass": true,
+      "int8_unpack_exact": 1024,
+      "int8_unpack_cases": 1024,
+      "int8_unpack_exact_with_wrong_bias": 0,
+      "int8_kv_roundtrip_cosine": 0.999979,
+      "pre_timing_arm_checks": 120,
+      "pre_timing_direct_checks": 15,
+      "short_context_checks": 10,
+      "negative_controls_rejected": 45,
+      "negative_controls_total": 45,
+      "e36_worst_timed_attention_cosine": 0.999974,
+      "e36_worst_timed_layer_cosine": 0.996151,
+      "e36_worst_timed_layer_cosine_without_residual": 0.98922
+    },
+    "disclosed_caveats_and_sensitivities": {
+      "burn_in_reached_steady_temperature": false,
+      "burn_in_temp_c_start": 52,
+      "burn_in_temp_c_end": 68,
+      "power_capped_blocks": 237,
+      "thermally_throttled_blocks": 0,
+      "raw_counter_energy_non_win_cells": [
+        {
+          "regime": "layer",
+          "M": 4,
+          "rival": "e35_hybrid",
+          "geomean": 1.257679,
+          "min_seed_ratio": 1.232585,
+          "noise_margin": 0.27232,
+          "call": "TIE"
+        }
+      ]
+    }
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md"
+  ]
+}
