@@ -31,6 +31,7 @@ BUNDLES = [
     "11_colab_t4_signfwht_int4_kv_128k_e39",
     "12_colab_t4_k4v6_kv_256k_e40",
     "13_colab_t4_sub3bit_kv_512k_e41",
+    "14_colab_t4_1bit_1m_kv_e42",
 ]
 
 # Git-ignored tool caches: never committed, so never part of the public tree.
