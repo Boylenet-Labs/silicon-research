@@ -24,7 +24,13 @@ BUNDLES = [
     "04_disconfirmed_triad_soak30",
     "05_colab_t4_sm75_roofline_kv_specdec",
     "06_colab_t4_triton_int4_splitk_energy",
+    "07_colab_t4_all_cuda_32k_dual_regime",
 ]
+
+# Git-ignored tool caches: never committed, so never part of the public tree.
+IGNORED_DIR_NAMES = frozenset(
+    {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"}
+)
 
 STRIPPED_FACILITY_WATTAGE_KEYS = [
     "circuit_a_metered_watts",
@@ -105,7 +111,7 @@ def _iter_repo_files(*, include_self: bool = True) -> list[pathlib.Path]:
     for p in sorted(REPO_ROOT.rglob("*")):
         if not p.is_file():
             continue
-        if ".git" in p.parts or "__pycache__" in p.parts:
+        if IGNORED_DIR_NAMES.intersection(p.relative_to(REPO_ROOT).parts):
             continue
         if not include_self and p.resolve() == self_path:
             continue
@@ -195,7 +201,7 @@ def test_zero_facility_rack_wattage_fields() -> None:
     assert not hits, f"Facility/rack wattage fields leaked: {hits}"
 
 
-def test_all_six_bundle_manifests_and_bundled_artifacts() -> None:
+def test_all_bundle_manifests_and_bundled_artifacts() -> None:
     for bname in BUNDLES:
         bdir = REPO_ROOT / bname
         manifest_path = bdir / "BUNDLE_MANIFEST.json"
