@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Public Research Bundle Crosswalk
 
-This inventory maps the Boylenet Labs research portfolio and indexes the **eleven self-contained public reproducibility bundles** distributed in this repository (ten evidence-backed hardware/kernel/cloud bundles + one preserved non-confirmed/disconfirmed-claim bundle):
+This inventory maps the Boylenet Labs research portfolio and indexes the **twelve self-contained public reproducibility bundles** distributed in this repository (eleven evidence-backed hardware/kernel/cloud bundles + one preserved non-confirmed/disconfirmed-claim bundle):
 
 | Bundle | Directory | Claim Status | Bundled Artifacts | Focus Area |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ This inventory maps the Boylenet Labs research portfolio and indexes the **eleve
 | **Bundle 09** | [`09_colab_t4_fused_swiglu_qkv_e37_32k/`](./09_colab_t4_fused_swiglu_qkv_e37_32k/) | `MEASURED_CLOUD_HARDWARE` *(`90/90` paired `E37_WIN`; `240` blocks; `26/26` PTXAS + `18/18` runtime zero spills)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E37 fused W4A16 SwiGLU/QKV/Proj+Res + CUDA FWHT128 32K (`344.7 tok/s` at `M=16`) |
 | **Bundle 10** | [`10_colab_t4_fused_rmsnorm_64k_e38/`](./10_colab_t4_fused_rmsnorm_64k_e38/) | `MEASURED_CLOUD_HARDWARE` *(`E38_PARTIAL_OR_PARITY`; `75/75` rival wins, `0` losses vs E37; `39/39` PTXAS + `31/31` runtime zero spills)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E38 fused RMSNorm + 64K scaling (`23.5–231.6 tok/s`, `15.685×` M=1 in `7.41 GiB`) |
 | **Bundle 11** | [`11_colab_t4_signfwht_int4_kv_128k_e39/`](./11_colab_t4_signfwht_int4_kv_128k_e39/) | `MEASURED_CLOUD_HARDWARE` *(`E39_K4V4_FULL_WIN`; `30/30` layer & `28/30` attn `WIN` vs E38, `90/90` vs FP16; `46/46` PTXAS + `30/30` runtime zero spills; empirically observed `~0.995` 4-bit V ceiling)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E39 SignFWHT128 `K8V4` / `K4V4` INT4 KV + 128K decode (`23.1–200.5 tok/s` in `7.602 GiB` = `50.68%` of `15,360 MiB` VRAM; `8/8` deq `rel_l2 <= 0.000327`; top-8 mass `83.7–88.7%` 64K / `73.2–80.7%` 128K) |
+| **Bundle 12** | [`12_colab_t4_k4v6_kv_256k_e40/`](./12_colab_t4_k4v6_kv_256k_e40/) | `MEASURED_CLOUD_HARDWARE` *(`E40_K4V6_NEAR_LOSSLESS_256K_BREAKTHROUGH`; `30/30` attn & `28/30` layer `WIN` vs E38 — `15` unique configs × `2` timing metrics `wall_ms` & `event_ms` from the same blocks; `61/61` PTXAS + `36/36` runtime zero spills; empirically observed `LM4-g32` ceiling/slowdown, no MIO counters; `run_32l` synthetic-residency; analytical E38 OOM)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E40 `K4V6` contiguous `4+2` `lop3.b32` near-lossless KV + live 32L 256K synthetic-residency decode (`14,788.2 / 15,360 MiB` NVML vs `15,095.1 MiB` usable; excludes `2,004 MiB` FP16 embed/LM head; `12/12` deq `rel_l2 <= 0.000327`, `max_abs_err <= 0.000995`) |
 
 ---
 
