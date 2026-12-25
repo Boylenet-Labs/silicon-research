@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Public Research Bundle Crosswalk
 
-This inventory maps the Boylenet Labs research portfolio and indexes the **twelve self-contained public reproducibility bundles** distributed in this repository (eleven evidence-backed hardware/kernel/cloud bundles + one preserved non-confirmed/disconfirmed-claim bundle):
+This inventory maps the Boylenet Labs research portfolio and indexes the **thirteen self-contained public reproducibility bundles** distributed in this repository (twelve evidence-backed hardware/kernel/cloud bundles + one preserved non-confirmed/disconfirmed-claim bundle):
 
 | Bundle | Directory | Claim Status | Bundled Artifacts | Focus Area |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ This inventory maps the Boylenet Labs research portfolio and indexes the **twelv
 | **Bundle 10** | [`10_colab_t4_fused_rmsnorm_64k_e38/`](./10_colab_t4_fused_rmsnorm_64k_e38/) | `MEASURED_CLOUD_HARDWARE` *(`E38_PARTIAL_OR_PARITY`; `75/75` rival wins, `0` losses vs E37; `39/39` PTXAS + `31/31` runtime zero spills)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E38 fused RMSNorm + 64K scaling (`23.5–231.6 tok/s`, `15.685×` M=1 in `7.41 GiB`) |
 | **Bundle 11** | [`11_colab_t4_signfwht_int4_kv_128k_e39/`](./11_colab_t4_signfwht_int4_kv_128k_e39/) | `MEASURED_CLOUD_HARDWARE` *(`E39_K4V4_FULL_WIN`; `30/30` layer & `28/30` attn `WIN` vs E38, `90/90` vs FP16; `46/46` PTXAS + `30/30` runtime zero spills; empirically observed `~0.995` 4-bit V ceiling)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E39 SignFWHT128 `K8V4` / `K4V4` INT4 KV + 128K decode (`23.1–200.5 tok/s` in `7.602 GiB` = `50.68%` of `15,360 MiB` VRAM; `8/8` deq `rel_l2 <= 0.000327`; top-8 mass `83.7–88.7%` 64K / `73.2–80.7%` 128K) |
 | **Bundle 12** | [`12_colab_t4_k4v6_kv_256k_e40/`](./12_colab_t4_k4v6_kv_256k_e40/) | `MEASURED_CLOUD_HARDWARE` *(`E40_K4V6_NEAR_LOSSLESS_256K_BREAKTHROUGH`; `30/30` attn & `28/30` layer `WIN` vs E38 — `15` unique configs × `2` timing metrics `wall_ms` & `event_ms` from the same blocks; `61/61` PTXAS + `36/36` runtime zero spills; empirically observed `LM4-g32` ceiling/slowdown, no MIO counters; `run_32l` synthetic-residency; analytical E38 OOM)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E40 `K4V6` contiguous `4+2` `lop3.b32` near-lossless KV + live 32L 256K synthetic-residency decode (`14,788.2 / 15,360 MiB` NVML vs `15,095.1 MiB` usable; excludes `2,004 MiB` FP16 embed/LM head; `12/12` deq `rel_l2 <= 0.000327`, `max_abs_err <= 0.000995`) |
+| **Bundle 13** | [`13_colab_t4_sub3bit_kv_512k_e41/`](./13_colab_t4_sub3bit_kv_512k_e41/) | `MEASURED_CLOUD_HARDWARE` *(`E41_512K_SUB3BIT_FRONTIER_BREAKTHROUGH`; `240/240` headline `WIN` = `120` unique configs × `2` timing metrics `wall_ms` & `event_ms` from the same blocks, not independent replicates; `60/60` direct `WIN` = `30` unique configs × `2` metrics; `65/65` PTXAS [`e37=5, e38=10, e39=7, e40=7, e41=35` + `1` global `reduce_splitk_attn_fp16_kernel`] + `36/36` runtime zero spills; MMSE norm `cos(θ)` / aligned-logit `cos²(θ)`, `1/ρ` isotropic tradeoff; `run_32l` synthetic-residency; analytical OOMs)* | `1` JSON receipt + `1` `.py` harness + validator | Cloud Tesla T4 (`sm_75`) SILICON E41 `K2V3`/`K2V2` sub-3-bit unbiased-IP KV + live 32L `512K` synthetic-residency decode (`M=1` `8.57`/`9.51 tok/s` projected 32L (1 layer × 32, without RoPE or KV append), `9.35`/`10.20 tok/s` live 32L synthetic-residency; `M=16` shared-prefix `65.60`/`68.21 tok/s` projected 32L (1 layer × 32, without RoPE or KV append), `72.49`/`79.84 tok/s` live 32L synthetic-residency; `14,786.2`/`12,746.2 MiB` NVML vs `15,360` total / `15,095.1` usable; excludes `2,004 MiB` FP16 embed/LM head; `16/16` deq `rel_l2 <= 0.000327`, `max_abs_err <= 0.000995`; prior art: EDEN ICML 2022, RaBitQ SIGMOD 2024, RaBitQCache ICML 2026, TurboQuant 2025) |
 
 ---
 
@@ -54,19 +55,19 @@ Summary of tracked upstream open-source bug fixes, patches, and validation repor
 | **Patch** | `PATCH-U1-02` | `open-mpi/hwloc#845` (cgroup v2 `/../` escape) | `STAGED` | `9/9` cgroup tests pass; awaits maintainer review + DCO `Signed-off-by`. |
 | **Patch** | `PATCH-U4-01` | `OpenMathLib/OpenBLAS#6302` (OpenMP `zgemm3m`/`cgemm3m` hang) | `STAGED` | `60/60` pass; awaits maintainer review and test/contributor decision. |
 | **Patch** | `PATCH-U1-01` | `networkupstools/nut#3955` (reset `upsd` globals) | `DEFERRED` | Needs `make distcheck-light`, `NEWS.adoc`, and upstream maintainer engagement. |
-| **Patch** | `PATCH-U1-03` | `open-mpi/hwloc#847` (`--cpukinds-legend`) | `BATCH_2` | Larger GUI diff (`+97/-6`), sequenced after `#845`. |
+| **Patch** | `PATCH-U1-03` | `open-mpi/hwloc#847` (`--cpukinds-legend`) | `COHORT_2` | Larger GUI diff (`+97/-6`), sequenced after `#845`. |
 | **Patch** | `PATCH-U1-04` | `numactl/numactl#293` follow-up refactor | `SUPERSEDED` | `#293` landed; upstream maintainer confirmed existing copy is acceptable. |
 | **Patch** | `PATCH-U1-05` | `esnet/iperf#2122` (flush pending interval) | `DEFERRED` | Needs rebuild/retest on latest HEAD (`21b735e9`). |
-| **Patch** | `PATCH-U1-06` | `esnet/iperf#2123` (per-stream `stats_lock`) | `BATCH_2` | Coordinate ordering with `#2124` and `#2120`. |
-| **Patch** | `PATCH-U1-07` | `esnet/iperf#2124` (UDP byte/packet accounting) | `BATCH_2` | Stacked on `#2123`. |
+| **Patch** | `PATCH-U1-06` | `esnet/iperf#2123` (per-stream `stats_lock`) | `COHORT_2` | Coordinate ordering with `#2124` and `#2120`. |
+| **Patch** | `PATCH-U1-07` | `esnet/iperf#2124` (UDP byte/packet accounting) | `COHORT_2` | Stacked on `#2123`. |
 | **Patch** | `PATCH-U1-08` | `openucx/ucx#12307` (UD `max_sge` negotiation) | `NEEDS_BUILD` | Blocked locally by absent `libibverbs-dev` headers. |
 | **Patch** | `PATCH-U2-01` | `OpenMathLib/OpenBLAS#6261` (tall-skinny SYRK) | `DEFERRED` | Known `DSWITCH_RATIO` defect + upstream drift in `setparam-ref.c`/`param.h`. |
 | **Patch** | `PATCH-U2-02` | `networkupstools/nut#3931` (monotonic clock guard) | `NEEDS_BUILD` | Re-check vs. `#3708`; blocked locally by absent `libusb-1.0-dev` headers. |
-| **Validation** | `VAL-U3-02` | `OpenMathLib/OpenBLAS#6373` (validation comment) | `BATCH_2` | Live CI count `116/116`; paced behind `VAL-U3-01`. |
+| **Validation** | `VAL-U3-02` | `OpenMathLib/OpenBLAS#6373` (validation comment) | `COHORT_2` | Live CI count `116/116`; paced behind `VAL-U3-01`. |
 | **Validation** | `VAL-U3-03` | `esnet/iperf#2144` (validation comment) | `DEFERRED` | CI `9/9` green; awaiting upstream review activity. |
-| **Validation** | `VAL-U3-04` | `esnet/iperf#2125` (validation comment) | `BATCH_2` | Paced at 1 comment per repository. |
+| **Validation** | `VAL-U3-04` | `esnet/iperf#2125` (validation comment) | `COHORT_2` | Paced at 1 comment per repository. |
 | **Patch** | `PATCH-U4-02` | `esnet/iperf#2120` (UDP stats data races) | `NEEDS_REBASE` | Conflicts with `#2123` and `#2124`. |
-| **Patch** | `PATCH-U4-03` | `open-mpi/hwloc#762` (CPU-less NUMA placement) | `BATCH_2` | Sequenced behind `#845`. |
+| **Patch** | `PATCH-U4-03` | `open-mpi/hwloc#762` (CPU-less NUMA placement) | `COHORT_2` | Sequenced behind `#845`. |
 | **Patch** | `PATCH-U4-04` | `multipath-tcp/mptcp_net-next#626` (atomic RCU reads) | `DEFERRED` | Already assigned upstream; mailing-list workflow. |
 | **Patch** | `PATCH-U4-05` | `gregkh/usb` (`usb-next`) `BZ-222348` `0001` | `KERNEL_SERIES` | Mailing-list submission; requires DCO `Signed-off-by` + `KASAN`/`KCSAN`. |
 | **Patch** | `PATCH-U4-06` | `gregkh/usb` (`usb-next`) `xhci-dbc` `max_burst` `0002` | `KERNEL_SERIES` | Stacked on `0001`; same kernel mailing-list gates. |
