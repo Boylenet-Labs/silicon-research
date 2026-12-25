@@ -1,0 +1,382 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-07-CLOUD-T4-ALL-CUDA-32K-DUAL-REGIME",
+  "title": "Cloud Tesla T4 (SM75) 32K-Context Dual-Regime W4A16 + INT8-KV Decoder Layer (E31-E34): Clock-Normalized Speedups (6.57x at M=1 to 1.60x at M=16), Disclosed M=16 Regressions (0.61x E31, 0.15x E32) & Attention-Only Ceiling",
+  "generated_utc": "2026-12-25T13:02:27Z",
+  "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPTS_AND_DISCLOSED_REGRESSIONS",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero account IDs or credit balances, zero raw or reversible hardware serials, zero secrets.",
+    "selection_policy": "All four archived E31-E34 receipts are bundled and every row of every receipt is tabulated in REPRODUCIBILITY.md, including rows where the candidate engine is slower than the baseline. No receipt, row, or field was dropped."
+  },
+  "cross_references": {
+    "hardware_ceiling_bundle": "../05_colab_t4_sm75_roofline_kv_specdec/BUNDLE_MANIFEST.json",
+    "triton_splitk_predecessor_bundle": "../06_colab_t4_triton_int4_splitk_energy/BUNDLE_MANIFEST.json",
+    "power_meter_boundary": "All wattage and mJ/tok metrics in this bundle come from GPU board telemetry via nvidia-smi, NOT external AC wall-meter instrumentation.",
+    "projection_disclosure": "All *_32L_* fields are a single timed layer multiplied by 32. No 32-layer model was run. tok/s counts all M draft tokens per pass (verification throughput), excluding the draft model and any rejected tokens.",
+    "harness_disclosure": "The E31-E34 benchmark harness sources are not part of this bundle; the receipts cannot be regenerated from this repository alone. Timing-loop, sampling, baseline-construction and synthetic-tensor details in REPRODUCIBILITY.md section 3.2 are documented only by the private, never-executed successor harness and are not receipt-verified.",
+    "untested_hypothesis_disclosure": "The cause of the tensor-core INT8-KV attention kernel's 25.44-57.60 GB/s logical KV byte-rate ceiling (hypothesized: INT8-to-FP16 conversion instruction cost and CTA occupancy) is UNTESTED. The successor experiment designed to test it was never executed and has no receipt."
+  },
+  "hardware_and_software": {
+    "gpu": "NVIDIA Tesla T4 (Turing SM 7.5; compute_capability [7, 5] recorded in every receipt)",
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "python": "not recorded in these receipts",
+    "driver": "not recorded in these receipts",
+    "nvcc_compile_s": {
+      "E31": 4.196,
+      "E32": 3.312,
+      "E33": 3.549,
+      "E34": 3.799
+    },
+    "model_config": {
+      "d_model": 4096,
+      "h_q": 32,
+      "h_kv": 8,
+      "head_dim": 128,
+      "d_ff": 14336,
+      "seq_len": 32768
+    },
+    "draft_token_counts": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "provenance": "MEASURED_CLOUD_COLAB_HARDWARE"
+  },
+  "raw_receipts": [
+    {
+      "filename": "receipt_colab_t4_e31_32k_fused_epilogue_pareto.json",
+      "bundled_path": "receipts/receipt_colab_t4_e31_32k_fused_epilogue_pareto.json",
+      "bytes": 3716,
+      "sha256": "485550f482cbf8f755d3698c068fb46ac9b6b8379933bdac61401df20cce5fcf",
+      "original_private_archive_sha256": "485550f482cbf8f755d3698c068fb46ac9b6b8379933bdac61401df20cce5fcf",
+      "embedded_receipt_sha256": "7d60011d45cfae971d3402f1e1619dd0869d4075b5da5c62a1c909277050cf3c",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "public_release_changes": "File name shortened only; content is byte-identical to the private archive copy.",
+      "role": "e31_fused_epilogue_32k_pareto_receipt_with_m16_regression",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T09:15:37Z",
+      "receipt_schema": "boylenet.silicon.e31.fused_epilogue_32k_sm75_pareto.v1",
+      "experiment_id": "SILICON-E31-32K-FUSED-EPILOGUE-DUAL-REGIME-CUDA-FWHT-INT8KV-M1-TO-M16",
+      "notes": "Verbatim untouched cloud T4 receipt. E31 fused-epilogue dual-regime engine vs eager FP16, one Llama-3-8B-shaped layer at S=32768, M=1..16. Raw speedup 6.2866x (M=1), 3.9730x, 2.4070x, 1.2877x, and a REGRESSION to 0.6077x at M=16 (15.4419 ms vs 9.3837 ms eager; 32.38 vs 53.28 tok/s; +89.75% mJ/tok). No clock-adjusted field recorded; unified SM clock was lower than eager at M=4/8/16 (clock_conservative true)."
+    },
+    {
+      "filename": "receipt_colab_t4_e32_mshared_gqa_32k_pareto.json",
+      "bundled_path": "receipts/receipt_colab_t4_e32_mshared_gqa_32k_pareto.json",
+      "bytes": 3898,
+      "sha256": "0245906e8faed127187d62d15f5ad785f8ec320a0d9f0cc6d259b4dfab7fa5cb",
+      "original_private_archive_sha256": "0245906e8faed127187d62d15f5ad785f8ec320a0d9f0cc6d259b4dfab7fa5cb",
+      "embedded_receipt_sha256": "11819633c83ffc203bec086e6acb31262b9399a91b9431ed8224bbf35b616d4d",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "public_release_changes": "File name shortened only; content is byte-identical to the private archive copy.",
+      "role": "e32_mshared_gqa_32k_pareto_receipt_with_m16_collapse",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T09:18:42Z",
+      "receipt_schema": "boylenet.silicon.e32.mshared_gqa_32k_sm75_pareto.v1",
+      "experiment_id": "SILICON-E32-MSHARED-GQA-TC-INT8KV-32K-M1-TO-M16",
+      "notes": "Verbatim untouched cloud T4 receipt. E32 M-shared GQA tensor-core INT8-KV attention vs eager FP16, M=1..16. Raw speedup 7.7877x (M=1), 2.3001x, 2.2575x, 1.7115x, and a COLLAPSE to 0.1483x at M=16 (BMG64 tile: 64.0643 ms; 7.80 tok/s; +662.29% mJ/tok). Also slower than E31 at M=2 (4.0319 vs 2.3179 ms) and M=4 (4.1223 vs 3.8341 ms). No clock-adjusted field recorded; unified SM clock was higher than eager in all rows."
+    },
+    {
+      "filename": "receipt_colab_t4_e33_all_cuda_wmma_int8kv_32k.json",
+      "bundled_path": "receipts/receipt_colab_t4_e33_all_cuda_wmma_int8kv_32k.json",
+      "bytes": 4368,
+      "sha256": "62d663982d64a8f9cc72fab66bade02c2b7cf9e5ea6026ceaf1796e2652697b8",
+      "original_private_archive_sha256": "62d663982d64a8f9cc72fab66bade02c2b7cf9e5ea6026ceaf1796e2652697b8",
+      "embedded_receipt_sha256": "2e13a8f4c8336f102bd0e4de437797d5e48511dc6d5e181af40bc6fd492da02a",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "public_release_changes": "File name shortened only; content is byte-identical to the private archive copy.",
+      "role": "e33_all_cuda_wmma_int8kv_32k_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T09:21:20Z",
+      "receipt_schema": "boylenet.silicon.e33.all_cuda_wmma_int8kv_32k_pareto.v1",
+      "experiment_id": "SILICON-E33-ALL-CUDA-LDG128-WMMA-INT8KV-W4A16-32K-M1-TO-M16",
+      "notes": "Verbatim untouched cloud T4 receipt. E33 all-CUDA engine (W4A16 linears + tensor-core INT8-KV attention) vs eager FP16, M=1..16. Raw speedup 5.0368x, 4.2159x, 4.1905x, 2.7184x, 1.6735x. No clock-adjusted field recorded and the unified arm ran at a higher SM clock in all five rows (clock_conservative false); analyzer-derived clock-adjusted values are 4.7589x..1.5338x. Holds the cross-receipt peak unified throughput (86.47 tok/s at M=16, 70.36 W average board power) and lowest unified energy (720.30 mJ/tok at M=8)."
+    },
+    {
+      "filename": "receipt_colab_t4_e34_clock_normalized_hybrid_32k.json",
+      "bundled_path": "receipts/receipt_colab_t4_e34_clock_normalized_hybrid_32k.json",
+      "bytes": 5864,
+      "sha256": "4e3feb408f0349effc3957ad04912ca64fa872f6e94774fd5ee2da9ddf3c6919",
+      "original_private_archive_sha256": "4e3feb408f0349effc3957ad04912ca64fa872f6e94774fd5ee2da9ddf3c6919",
+      "embedded_receipt_sha256": "a6736e0906af32026588650fe49d936a2ffa569b37aa9d243bf5378f14ec6083",
+      "embedded_digest_mode": "canonical_compact_json",
+      "redacted_fields": [],
+      "public_release_changes": "File name shortened only; content is byte-identical to the private archive copy.",
+      "role": "e34_clock_normalized_hybrid_32k_receipt_with_attention_only_ablation",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "receipt_timestamp_utc": "2026-12-25T09:23:57Z",
+      "receipt_schema": "boylenet.silicon.e34.clock_normalized_hybrid_32k_ablation.v1",
+      "experiment_id": "SILICON-E34-CLOCK-NORMALIZED-HYBRID-DUAL-REGIME-32K-M1-TO-M16",
+      "notes": "Verbatim untouched cloud T4 receipt. E34 hybrid engine (M=1: SIMT linear + per-query-head Split-K attention; M>=2: tensor-core linear + tensor-core INT8-KV attention) vs eager FP16 with recorded clock-adjusted speedups: raw 7.7796x -> clock-adjusted 6.5682x (M=1) down to raw 1.7488x -> clock-adjusted 1.5995x (M=16; 85.42 tok/s, 722.50 mJ/tok, -45.86%). Includes the isolated attention-only ablation: INT8-KV attention vs FP16 SDPA clock-adjusted 3.5862x (M=1), 1.5575x, 1.5031x, and REGRESSIONS 0.8050x (M=8) and 0.4590x (M=16), with logical KV byte rate 25.44-57.60 GB/s for the tensor-core kernel vs 216.25 GB/s for the M=1 SIMT kernel."
+    }
+  ],
+  "companion_analyzer": {
+    "filename": "sm75_32k_roofline.py",
+    "repo_relative_path": "src/silicon_research/sm75_32k_roofline.py",
+    "bytes": 44444,
+    "sha256": "455d52379fe98ed3b90af10e3c7fd4f8b7c70e25c405e48df8a2aab6507d3811",
+    "role": "receipt_analyzer_and_sm75_dual_regime_roofline_calculator",
+    "evidence_class": "PURE_STDLIB_ANALYSIS_TOOL",
+    "test_suite": "tests/test_sm75_32k_roofline.py",
+    "notes": "Standalone pure-standard-library tool (no GPU, no network). Verifies each receipt's embedded digest, re-derives every dependent field of all 25 rows from the primary measured fields (0 discrepancies), lists every regression, computes symmetric and conservative clock-adjusted speedups, and evaluates an analytical roofline lower bound. The roofline output is a model, not a measurement."
+  },
+  "headline_verified_metrics": {
+    "e34_clock_normalized_hybrid_full_layer": {
+      "clock_adjustment_formula": "raw_speedup_x * (eager_sm_mhz_avg / unified_sm_mhz_avg)",
+      "raw_speedup_x_by_m": {
+        "1": 7.7796,
+        "2": 4.4104,
+        "4": 4.3699,
+        "8": 2.8363,
+        "16": 1.7488
+      },
+      "clock_adj_speedup_x_by_m": {
+        "1": 6.5682,
+        "2": 3.8727,
+        "4": 3.8303,
+        "8": 2.5189,
+        "16": 1.5995
+      },
+      "eager_sm_mhz_by_m": {
+        "1": 1098.0,
+        "2": 1285.5,
+        "4": 1299.0,
+        "8": 1309.5,
+        "16": 1366.5
+      },
+      "unified_sm_mhz_by_m": {
+        "1": 1300.5,
+        "2": 1464.0,
+        "4": 1482.0,
+        "8": 1474.5,
+        "16": 1494.0
+      },
+      "unified_layer_ms_by_m": {
+        "1": 1.2816,
+        "2": 2.2615,
+        "4": 2.2979,
+        "8": 3.5664,
+        "16": 5.8536
+      },
+      "eager_layer_ms_by_m": {
+        "1": 9.9706,
+        "2": 9.9742,
+        "4": 10.0415,
+        "8": 10.1155,
+        "16": 10.2366
+      },
+      "unified_32L_tok_s_by_m": {
+        "1": 24.38,
+        "2": 27.64,
+        "4": 54.4,
+        "8": 70.1,
+        "16": 85.42
+      },
+      "unified_mj_per_tok_32L_by_m": {
+        "1": 1927.38,
+        "2": 2050.01,
+        "4": 1060.89,
+        "8": 814.21,
+        "16": 722.5
+      },
+      "energy_delta_pct_by_m": {
+        "1": -90.15,
+        "2": -80.16,
+        "4": -79.91,
+        "8": -66.79,
+        "16": -45.86
+      },
+      "m16_unified_32L_tok_s": 85.42,
+      "m16_unified_mj_per_tok_32L": 722.5,
+      "m16_unified_avg_w": 61.71
+    },
+    "e33_all_cuda_full_layer": {
+      "raw_speedup_x_by_m": {
+        "1": 5.0368,
+        "2": 4.2159,
+        "4": 4.1905,
+        "8": 2.7184,
+        "16": 1.6735
+      },
+      "analyzer_derived_clock_adj_speedup_x_by_m": {
+        "1": 4.7589,
+        "2": 3.9694,
+        "4": 3.8032,
+        "8": 2.4338,
+        "16": 1.5338
+      },
+      "derived_value_note": "E33 recorded no clock-adjusted field; these values are derived by the analyzer from the recorded speedups and SM clocks and are not receipt fields.",
+      "unified_32L_tok_s_by_m": {
+        "1": 16.86,
+        "2": 27.9,
+        "4": 55.2,
+        "8": 71.13,
+        "16": 86.47
+      },
+      "unified_mj_per_tok_32L_by_m": {
+        "1": 2866.36,
+        "2": 1926.77,
+        "4": 987.06,
+        "8": 720.3,
+        "16": 813.64
+      },
+      "m16_unified_32L_tok_s": 86.47,
+      "m16_unified_mj_per_tok_32L": 813.64,
+      "m16_unified_avg_w": 70.36,
+      "m8_unified_mj_per_tok_32L": 720.3
+    },
+    "cross_receipt_extremes": {
+      "peak_unified_32L_tok_s": {
+        "experiment": "E33",
+        "M": 16,
+        "value": 86.47
+      },
+      "min_unified_mj_per_tok_32L": {
+        "experiment": "E33",
+        "M": 8,
+        "value": 720.3
+      },
+      "eager_m1_layer_ms_range_same_workload": [
+        9.3364,
+        11.2568
+      ]
+    },
+    "disclosed_regressions_and_negative_controls": {
+      "e31_raw_speedup_x_by_m": {
+        "1": 6.2866,
+        "2": 3.973,
+        "4": 2.407,
+        "8": 1.2877,
+        "16": 0.6077
+      },
+      "e31_m16_full_layer_speedup_x": 0.6077,
+      "e31_m16_unified_layer_ms": 15.4419,
+      "e31_m16_energy_delta_pct": 89.75,
+      "e32_raw_speedup_x_by_m": {
+        "1": 7.7877,
+        "2": 2.3001,
+        "4": 2.2575,
+        "8": 1.7115,
+        "16": 0.1483
+      },
+      "e32_m16_full_layer_speedup_x": 0.1483,
+      "e32_m16_unified_layer_ms": 64.0643,
+      "e32_m16_energy_delta_pct": 662.29,
+      "e34_attention_only_raw_speedup_x_by_m": {
+        "1": 3.5862,
+        "2": 1.5575,
+        "4": 1.5481,
+        "8": 0.809,
+        "16": 0.4635
+      },
+      "e34_attention_only_clock_adj_speedup_x_by_m": {
+        "1": 3.5862,
+        "2": 1.5575,
+        "4": 1.5031,
+        "8": 0.805,
+        "16": 0.459
+      },
+      "e34_attention_only_eff_kv_bw_gb_s_by_m": {
+        "1": 216.25,
+        "2": 25.44,
+        "4": 29.02,
+        "8": 33.74,
+        "16": 57.6
+      },
+      "attention_ceiling_cause_status": "UNTESTED_HYPOTHESIS_SUCCESSOR_EXPERIMENT_NOT_EXECUTED",
+      "eager_m1_layer_ms_by_receipt_same_workload": {
+        "E31": 11.2568,
+        "E32": 10.385,
+        "E33": 9.3364,
+        "E34": 9.9706
+      },
+      "eager_m1_sm_mhz_by_receipt": {
+        "E31": 927.0,
+        "E32": 1084.5,
+        "E33": 1207.5,
+        "E34": 1098.0
+      },
+      "m16_replicate_energy_spread_note": "E33 and E34 measured the same M=16 configuration 1.2% apart in latency (5.7821 vs 5.8536 ms) but 12.6% apart in energy (813.64 vs 722.50 mJ/tok; 70.36 W vs 61.71 W average board power).",
+      "all_regression_rows": [
+        {
+          "experiment": "E31",
+          "scope": "full_layer",
+          "M": 16,
+          "raw_speedup_x": 0.6077,
+          "clock_adj_conservative_x": 0.6077,
+          "energy_delta_pct": 89.75
+        },
+        {
+          "experiment": "E32",
+          "scope": "full_layer",
+          "M": 16,
+          "raw_speedup_x": 0.1483,
+          "clock_adj_conservative_x": 0.1316,
+          "energy_delta_pct": 662.29
+        },
+        {
+          "experiment": "E34",
+          "scope": "attention_only",
+          "M": 8,
+          "raw_speedup_x": 0.809,
+          "clock_adj_speedup_x": 0.805
+        },
+        {
+          "experiment": "E34",
+          "scope": "attention_only",
+          "M": 16,
+          "raw_speedup_x": 0.4635,
+          "clock_adj_speedup_x": 0.459
+        }
+      ]
+    },
+    "roofline_model": {
+      "status": "ANALYTICAL_MODEL_NOT_A_MEASUREMENT",
+      "hardware_ceilings_from_bundle05": {
+        "mem_bw_gb_s": 241.54,
+        "spec_mem_bw_gb_s": 320.0,
+        "simt_peak_tflops": 6.275,
+        "tensor_core_peak_tflops": 36.839,
+        "tensor_core_sustained_tflops": 23.898,
+        "sm_count": 40
+      },
+      "unified_streamed_mb": 180.617,
+      "ideal_fp16_streamed_mb": 570.425,
+      "gflop_per_draft_token": 0.9731,
+      "unified_memory_bound_ms": 0.7478,
+      "unified_spec_memory_bound_ms": 0.5644,
+      "crossover_m": {
+        "simt_peak": 4.82,
+        "tensor_core_peak": 28.31,
+        "tensor_core_sustained": 18.36
+      },
+      "e34_unified_fraction_of_bound_by_m": {
+        "1": 0.5835,
+        "2": 0.3307,
+        "4": 0.3254,
+        "8": 0.2097,
+        "16": 0.1277
+      },
+      "e34_unified_fraction_of_spec_bound_by_m": {
+        "1": 0.4404,
+        "2": 0.2496,
+        "4": 0.2456,
+        "8": 0.1583,
+        "16": 0.0964
+      }
+    }
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "REPRODUCIBILITY.md"
+  ]
+}
