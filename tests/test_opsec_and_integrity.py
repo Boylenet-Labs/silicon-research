@@ -305,7 +305,7 @@ def test_bundle06_cloud_t4_triton_splitk_energy_self_digests_and_proofs() -> Non
         == 2.0
     )
 
-    # 2. Packed-INT4 vs INT8 65K crossover receipt
+    # 2. Packed-INT4 vs INT8 single-K 4K..65K sweep receipt
     p_int4 = json.loads(
         (b6 / "receipt_colab_t4_triton_int4.json").read_text(encoding="utf-8")
     )
@@ -321,7 +321,7 @@ def test_bundle06_cloud_t4_triton_splitk_energy_self_digests_and_proofs() -> Non
     assert s65["i4_fp16_equiv_gbps"] == 590.9
     assert round((1.0 - s65["vram_i4_mb"] / s65["vram_fp16_mb"]) * 100.0, 2) == 71.88
 
-    # 3. Split-K GQA FlashDecoding + 65K live board energy receipt
+    # 3. Split-K 8-head MHA (Hq=Hk=Hv=8) FlashDecoding + 65K live board energy receipt
     p_fd = json.loads(
         (b6 / "receipt_colab_t4_flashdecode_energy.json").read_text(encoding="utf-8")
     )
@@ -330,9 +330,13 @@ def test_bundle06_cloud_t4_triton_splitk_energy_self_digests_and_proofs() -> Non
     canon_fd = json.dumps(p_fd, sort_keys=True).encode()
     assert d_fd == hashlib.sha256(canon_fd).hexdigest()
     assert d_fd == "3982a46262592464cac7f931b146f85e790c8993bf4ebfdd5378c46329814496"
-    gqa = {r["seq_len"]: r for r in p_fd["gqa_splitk_sweep"]}
-    assert gqa[16384]["splits"]["8"]["int8_speedup_vs_fp16"] == 15.467
-    assert gqa[65536]["splits"]["8"]["int8_eff_fp16_gbps"] == 523.4
+    mha_sweep = {r["seq_len"]: r for r in p_fd["gqa_splitk_sweep"]}
+    assert mha_sweep[16384]["splits"]["8"]["int8_speedup_vs_fp16"] == 15.467
+    assert mha_sweep[32768]["splits"]["8"]["int8_speedup_vs_fp16"] == 7.568
+    assert mha_sweep[65536]["splits"]["8"]["int8_speedup_vs_fp16"] == 7.802
+    assert mha_sweep[65536]["splits"]["8"]["int8_eff_fp16_gbps"] == 523.4
+    assert mha_sweep[65536]["splits"]["16"]["int8_ms"] == 0.5275
+    assert mha_sweep[65536]["splits"]["16"]["int4_ms"] == 0.6445
     energy = p_fd["energy_65k_gqa8_per_layer"]
     fp16_mj = energy["fp16_sdpa"]["mj_per_call"]
     i8_mj = energy["triton_splitk8_int8"]["mj_per_call"]

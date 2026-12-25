@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Cloud Tesla T4 (SM75) Experiment #4:
-Fused Triton Split-K GQA FlashDecoding (full K+V INT8 & Packed-INT4 vs FP16 SDPA)
-+ Live GPU Board Energy (mJ/call) Measurement via nvidia-smi.
+Fused Triton Split-K 8-head MHA (Hq = Hk = Hv = 8, 1:1 KV head ratio — distinct from
+Bundle 01's 16:8 GQA) FlashDecoding (full K+V INT8 & Packed-INT4 vs FP16 SDPA)
++ Live GPU Board Energy (mJ per attention-layer call) Measurement via nvidia-smi.
 Real hardware experiment on Google Colab Tesla T4 (40 SMs, 320 GB/s spec GDDR6, 70 W TDP).
+Single-run, fixed-order sweep; note quantize_int4_packed uses per-token clamp(-8, 7).
 """
 
 import hashlib
@@ -339,8 +341,9 @@ def main():
     sm_count = props.multi_processor_count
     sm_scale = 1.0 / math.sqrt(128)
 
-    # Low-batch GQA shape (B=1, H_kv=8, D=128) -> only 8 heads on 40 SMs!
-    # Without Split-K, 32 of 40 T4 SMs sit IDLE!
+    # Low-batch 8-head MHA shape (B=1, Hq=Hk=Hv=8, D=128; 1:1 KV head ratio,
+    # distinct from Bundle 01's 16:8 GQA) -> Split-K=1 launches only 8 CTAs on 40 SMs
+    # (at most 8/40 SMs can run concurrently by launch geometry alone).
     bh = 8
     d = 128
     results_splitk = []
@@ -653,6 +656,8 @@ def main():
             "torch_version": torch.__version__,
             "triton_version": triton.__version__,
         },
+        # Legacy JSON key names preserved unchanged to match verbatim receipt schema;
+        # measured workload is 8-head MHA (Hq=Hk=Hv=8, 1:1 KV ratio), not GQA.
         "gqa_splitk_sweep": results_splitk,
         "energy_65k_gqa8_per_layer": energy_65k,
     }

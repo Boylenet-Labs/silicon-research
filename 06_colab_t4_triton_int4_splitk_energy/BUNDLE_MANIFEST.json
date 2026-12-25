@@ -1,8 +1,8 @@
 {
   "schema": "boylenet.silicon.bundle_manifest.v1",
   "bundle_id": "BUNDLE-06-CLOUD-T4-TRITON-INT4-SPLITK-ENERGY",
-  "title": "Cloud Tesla T4 (SM75) Fused Triton INT8/Packed-INT4 65K Crossover, Split-K GQA FlashDecoding (15.47x) & Live Board Energy (-80.7% mJ/tok)",
-  "generated_utc": "2026-12-25T07:25:00Z",
+  "title": "Cloud Tesla T4 (SM75) Fused Triton INT8/Packed-INT4 Decode Kernels, Split-K 8-Head MHA FlashDecoding (7.57x-7.80x) & Live Board Energy (-80.7% mJ per Attention-Layer Call)",
+  "generated_utc": "2026-12-25T07:48:00Z",
   "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPTS",
   "policy": {
     "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
@@ -13,7 +13,8 @@
   "cross_references": {
     "unfused_dequant_tax_bundle": "../05_colab_t4_sm75_roofline_kv_specdec/BUNDLE_MANIFEST.json",
     "turing_prefill_bundle": "../01_turing_flash_attention_sm75/BUNDLE_MANIFEST.json",
-    "power_meter_boundary": "All wattage and mJ/call metrics in this bundle come from GPU board telemetry via nvidia-smi (power.draw), NOT external AC wall-meter instrumentation."
+    "power_meter_boundary": "All wattage and mJ per attention-layer call metrics in this bundle come from GPU board telemetry via nvidia-smi (power.draw), NOT external AC wall-meter instrumentation.",
+    "protocol_and_control_disclosure": "All three sub-experiments (6A, 6B, 6C) were single-run, fixed-order sweeps without randomized arm ordering or per-sweep SM/memory clock logging (clocks were logged only in 6C's sustained energy loop). Experiment 6C benchmarks 8-head Multi-Head Attention (MHA, Hq = Hk = Hv = 8, 1:1 KV head ratio — distinct from Bundle 01's 16:8 GQA); verbatim JSON receipt preserves the original capture keys gqa_splitk_sweep and energy_65k_gqa8_per_layer. Bundle 06 lacks an FP16 Split-K Triton control arm (FP16 SDPA reaches ~67.1 GB/s calculated effective bandwidth at 65K), so 6C latency and board energy gains combine Split-K kernel parallelism with KV-cache quantization. Experiment 6B quantizes INT4 with group-32 symmetric clamp(-7, 7) whereas Experiment 6C's quantize_int4_packed uses per-token asymmetric clamp(-8, 7)."
   },
   "hardware_and_software": {
     "gpu": "NVIDIA Tesla T4 (Turing SM 7.5, 40 SMs, 14,912.7 MiB usable VRAM, 70 W board TDP, 320 GB/s spec GDDR6)",
@@ -36,7 +37,7 @@
       "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
       "receipt_timestamp_utc": "2026-12-25T06:53:01Z",
       "receipt_schema": "boylenet.silicon.colab_triton_power_benchmark.v1",
-      "notes": "Verbatim untouched cloud T4 receipt: fused Triton INT8 single-K dot product (bh=64, D=128) hits 257.76 GB/s physical BW (S=8192), up to 11.460x vs FP16 bmm (S=4096) and 21.501x vs unfused INT8; sustained 4096^3 FP16 GEMM 22.008 TFLOPS at 63.74 W mean board power (0.3453 TFLOPS/W; post-kernel uncooled idle_power_w=68.82 W disclosed); eager top-1 MoE Zipf-hot4 vs Uniform-64 = 1.2356 vs 2.4687 ms (1.998x)."
+      "notes": "Verbatim untouched cloud T4 receipt (single-run, fixed-order sweep): fused Triton INT8 single-K dot product (bh=64, D=128) achieves 229.41-257.76 GB/s calculated effective tensor-byte BW (bytes/ms, without hardware DRAM PMU counters; peak S=8192), 3.624x-11.460x vs FP16 bmm and 14.682x-21.501x vs unfused INT8; sustained 4096^3 FP16 GEMM 22.008 TFLOPS at 63.74 W mean board power (0.3453 TFLOPS/W; post-kernel uncooled idle_power_w=68.82 W disclosed); eager top-1 MoE Zipf-hot4 vs Uniform-64 = 1.2356 vs 2.4687 ms (1.998x)."
     },
     {
       "filename": "receipt_colab_t4_triton_int4.json",
@@ -47,11 +48,11 @@
       "embedded_receipt_sha256": "34cf54d9cfd629ba9e1eac8dd9381cc94579bd378b3bbb0d607a399f60ab4da9",
       "embedded_digest_mode": "canonical_compact_json",
       "redacted_fields": [],
-      "role": "fused_triton_packed_int4_vs_int8_65k_crossover_receipt",
+      "role": "fused_triton_packed_int4_vs_int8_single_k_sweep_receipt",
       "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
       "receipt_timestamp_utc": "2026-12-25T06:55:29Z",
       "receipt_schema": "boylenet.silicon.colab_triton_int4_kv_benchmark.v1",
-      "notes": "Verbatim untouched cloud T4 receipt: single-K dot product (bh=32, D=128, S=4096..65536). Packed-INT4 (group=32) trails fused INT8 at S<=32768 (0.532x-0.923x) due to bit-unpacking ALU overhead, then crosses over at S=65536 (0.9086 vs 1.0727 ms = 1.181x faster than INT8, 5.427x vs FP16, 590.90 GB/s FP16-equiv / 170.81 GB/s physical, -71.88% K-cache VRAM 536.87->150.99 MB [1,073.74->301.99 MB K+V])."
+      "notes": "Verbatim untouched cloud T4 receipt (single-run, fixed-order sweep; SM/memory clocks not logged): single-K dot product (bh=32, D=128, S=4096..65536). Group-32 symmetric packed INT4 (clamp(-7, 7)) trails fused INT8 at S<=32768 (0.532x-0.923x) while cutting K-only VRAM by -71.88% (536.87->150.99 MB [1,073.74->301.99 MB K+V]). At S=65536, a single-run, fixed-order observation records 0.9086 vs 1.0727 ms (1.181x vs INT8, 5.427x vs FP16, 590.90 GB/s FP16-equiv / 170.81 GB/s calculated tensor-byte rate); cause is unresolved because SM/memory clocks were not logged (INT8 is already near its ~248-259 GB/s plateau by 8K-16K while INT4's calculated rate jumped 2.3x across lengths)."
     },
     {
       "filename": "receipt_colab_t4_flashdecode_energy.json",
@@ -62,11 +63,11 @@
       "embedded_receipt_sha256": "3982a46262592464cac7f931b146f85e790c8993bf4ebfdd5378c46329814496",
       "embedded_digest_mode": "canonical_default_separators_json",
       "redacted_fields": [],
-      "role": "splitk_gqa_flashdecoding_and_board_energy_receipt",
+      "role": "splitk_mha8_flashdecoding_and_board_energy_receipt",
       "evidence_class": "MEASURED_CLOUD_GPU_COLAB_A_T4",
       "receipt_timestamp_utc": "2026-12-25T07:10:13Z",
       "receipt_schema": "boylenet.silicon.colab_t4_flashdecode_energy.v1",
-      "notes": "Verbatim untouched cloud T4 receipt: full K+V online-softmax Split-K FlashDecoding (bh=8, D=128, T_q=1, S=4096..65536, Split-K in {1,4,8,16}) + threaded nvidia-smi board power at S=65536 Split-K=8. Unlocks 40-SM saturation: up to 15.467x INT8 vs FP16 SDPA (S=16384 Split-K=8, 0.1374 vs 2.1249 ms, 488.5 GB/s FP16-equiv, RMSE 3e-5) and 523.4 GB/s at S=65536 (7.802x). Live board energy per layer-call at S=65536 drops from 215.7115 mJ (FP16) to 41.5937 mJ (Split-K=8 INT8: 5.186x lower energy, -80.72% Joules) and 51.3234 mJ (Split-K=8 INT4: 4.203x lower, -76.21% Joules)."
+      "notes": "Verbatim untouched cloud T4 receipt (single-run, fixed-order sweep): full K+V online-softmax Split-K FlashDecoding on 8-head MHA (Hq=Hk=Hv=8, 1:1 KV ratio — distinct from Bundle 01's 16:8 GQA; original JSON keys gqa_splitk_sweep/energy_65k_gqa8_per_layer preserved verbatim) + threaded nvidia-smi board power at S=65536 Split-K=8. Expanding launch geometry from 8 CTAs (Split-K=1) to 64 CTAs (Split-K=8; hardware occupancy not measured via PMU) yields steady 7.568x (S=32768, 517.1 GB/s FP16-equiv) and 7.802x (S=65536, 523.4 GB/s FP16-equiv, RMSE 2e-5) vs FP16 SDPA; raw 15.467x at S=16384 is flagged anomalous (Triton Split-K=1 also slowed at 16K: 1.7131 ms > 1.5188 ms at 32K). Matched Split-K at 65K: Split-K=8 INT8 0.5129 vs INT4 0.8253 ms; Split-K=16 INT8 0.5275 vs INT4 0.6445 ms (quantize_int4_packed uses per-token clamp(-8, 7)). No FP16 Split-K Triton control arm (FP16 SDPA ~67.1 GB/s at 65K), so speedups and board energy savings combine Split-K parallelism with quantization. Live board energy per attention-layer call at 65K drops from 215.7115 mJ (FP16 SDPA) to 41.5937 mJ (Split-K=8 INT8: 5.186x lower, -80.72% Joules; sustained 0.6204 ms vs 0.5129 ms primarily attributable to recorded TDP-bound 1,128.8 MHz SM clock) and 51.3234 mJ (Split-K=8 INT4: 4.203x lower, -76.21% Joules)."
     }
   ],
   "companion_benchmarks": [
@@ -84,29 +85,32 @@
       "bundled_path": "bench/silicon_colab_t4_triton_int4.py",
       "bytes": 8422,
       "sha256": "4f74a73b78fe520d3b61ef67cde01b3b225c909b6c66f8da1e4ee8028eb0d4bc",
-      "role": "triton_packed_int4_crossover_benchmark_harness",
+      "role": "triton_packed_int4_single_k_benchmark_harness",
       "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
       "notes": "Benchmark script that produced receipt_colab_t4_triton_int4.json (docstring clarified & ruff-formatted post-capture; zero algorithmic changes)."
     },
     {
       "filename": "bench_t4_flashdecode_energy.py",
       "bundled_path": "bench/bench_t4_flashdecode_energy.py",
-      "bytes": 20437,
-      "sha256": "a0ffc7a01bfa55daec5bac8e5428e4e5093abea4fd6c902cff6dea26683c5d0d",
-      "role": "splitk_gqa_flashdecode_energy_benchmark_harness",
+      "bytes": 20904,
+      "sha256": "a6ed5090d63b38f1471f44873221808674b6a4bc6f5f59215e36ed6cb90546bc",
+      "role": "splitk_mha8_flashdecode_energy_benchmark_harness",
       "evidence_class": "VERIFIED_BENCHMARK_HARNESS",
-      "notes": "Benchmark script that produced receipt_colab_t4_flashdecode_energy.json (docstring scrubbed/clarified, loop closures explicitly bound for lint hygiene, and ruff-formatted post-capture; zero algorithmic changes)."
+      "notes": "Benchmark script that produced receipt_colab_t4_flashdecode_energy.json (docstring/comments updated to label Hq=Hk=Hv=8 8-head MHA accurately while preserving original receipt JSON keys gqa_splitk_sweep/energy_65k_gqa8_per_layer, loop closures explicitly bound for lint hygiene, and ruff-formatted post-capture; zero algorithmic changes)."
     }
   ],
   "headline_verified_metrics": {
-    "triton_int8_k_dot_peak_physical_gbps_s8192": 257.76,
+    "triton_int8_k_dot_peak_calc_eff_gbps_s8192": 257.76,
     "triton_int8_k_dot_max_speedup_vs_fp16_s4096": 11.46,
+    "triton_int8_k_dot_min_speedup_vs_unfused_s8192": 14.682,
     "triton_int8_k_dot_max_speedup_vs_unfused_s4096": 21.501,
     "gemm_sustained_tflops_4096": 22.008,
     "gemm_mean_board_power_w": 63.74,
     "gemm_tflops_per_watt": 0.3453,
     "moe_zipf_vs_uniform_eager_speedup_x": 1.998,
-    "int4_65k_crossover_k_dot": {
+    "int4_65k_single_run_k_dot_observation": {
+      "causal_status": "single_run_fixed_order_observation_cause_unresolved_clocks_unlogged",
+      "int4_clamp_range": "[-7, 7] (group=32 symmetric)",
       "seq_len": 65536,
       "bh": 32,
       "triton_i4_ms": 0.9086,
@@ -115,33 +119,49 @@
       "i4_vs_i8_speedup": 1.181,
       "i4_vs_fp16_speedup": 5.427,
       "i4_fp16_equiv_gbps": 590.9,
-      "i4_physical_gbps": 170.81,
+      "i4_calc_tensor_gbps": 170.81,
       "k_only_vram_fp16_mb": 536.87,
       "k_only_vram_i4_mb": 150.99,
       "vram_savings_pct": 71.88
     },
-    "splitk_gqa_flashdecode_peak": {
+    "splitk_mha8_flashdecode_steady_32k_65k": {
+      "workload": "8-head MHA (Hq = Hk = Hv = 8, 1:1 KV head ratio; distinct from Bundle 01 16:8 GQA)",
       "bh": 8,
-      "seq_len_peak_speedup": 16384,
       "split_k": 8,
-      "int8_ms": 0.1374,
-      "fp16_sdpa_ms": 2.1249,
-      "int8_speedup_vs_fp16": 15.467,
-      "int8_eff_fp16_gbps_s16384": 488.5,
-      "int8_eff_fp16_gbps_s65536": 523.4,
-      "int8_rmse_s16384": 3e-05
+      "active_ctas_launch_geometry": 64,
+      "s32768_int8_ms": 0.2596,
+      "s32768_fp16_sdpa_ms": 1.9643,
+      "s32768_int8_speedup_vs_fp16": 7.568,
+      "s32768_int8_eff_fp16_gbps": 517.1,
+      "s65536_int8_ms": 0.5129,
+      "s65536_fp16_sdpa_ms": 4.0015,
+      "s65536_int8_speedup_vs_fp16": 7.802,
+      "s65536_int8_eff_fp16_gbps": 523.4,
+      "s65536_int8_rmse": 2e-05,
+      "s65536_splitk8_int4_ms": 0.8253,
+      "s65536_splitk16_int8_ms": 0.5275,
+      "s65536_splitk16_int4_ms": 0.6445,
+      "fp16_sdpa_calc_eff_gbps_s65536": 67.1,
+      "missing_control_note": "No FP16 Split-K Triton control arm; speedups combine Split-K parallelism with KV-cache quantization.",
+      "int4_clamp_range": "[-8, 7] (per-token asymmetric in quantize_int4_packed)",
+      "flagged_anomalous_raw_s16384_splitk8_int8_speedup": 15.467,
+      "flagged_anomalous_s16384_note": "Single-run fixed-order raw value; not a headline claim because Triton Split-K=1 also ran anomalously slowly at 16K (1.7131 ms > 1.5188 ms at 32K)."
     },
-    "board_energy_65k_gqa8_per_layer": {
+    "board_energy_65k_mha8_per_attention_layer_call": {
+      "energy_unit": "mJ per attention-layer call",
       "fp16_sdpa_mj_per_call": 215.7115,
       "fp16_sdpa_avg_w": 59.99,
       "triton_splitk8_int8_mj_per_call": 41.5937,
       "triton_splitk8_int8_avg_w": 67.04,
+      "triton_splitk8_int8_sustained_ms_per_call": 0.6204,
+      "triton_splitk8_int8_avg_sm_mhz": 1128.8,
       "int8_energy_reduction_ratio_x": 5.186,
       "int8_energy_reduction_pct": -80.72,
       "triton_splitk8_int4_mj_per_call": 51.3234,
       "triton_splitk8_int4_avg_w": 66.43,
       "int4_energy_reduction_ratio_x": 4.203,
-      "int4_energy_reduction_pct": -76.21
+      "int4_energy_reduction_pct": -76.21,
+      "sustained_latency_note": "0.6204 ms vs 0.5129 ms isolated CUDA-event timing is primarily attributable to the recorded TDP-bound 1,128.8 MHz average SM clock during sustained 67.04 W execution."
     }
   },
   "bundle_documents": [
