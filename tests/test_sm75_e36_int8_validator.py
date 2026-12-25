@@ -1144,8 +1144,8 @@ def test_manifest_matches_receipt_script_analyzer_and_readme(
 
     # README catalogs Bundle 08 and preserves Bundles 01-07.
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert opsec.BUNDLES[-1] == BUNDLE
-    assert len(opsec.BUNDLES) == 8
+    assert BUNDLE in opsec.BUNDLES
+    assert len(opsec.BUNDLES) >= 8
     for name in opsec.BUNDLES:
         assert f"](./{name}/)" in readme, name
     row08 = next(line for line in readme.splitlines() if line.startswith("| **08** |"))

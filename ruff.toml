@@ -1,5 +1,6 @@
-# Preserve Bundle 08's benchmark script byte-for-byte untouched so its SHA-256
-# matches receipt.script_sha256 (ae8772ba...) and CUDA_SRC (ec5288c4...).
+# Preserve Bundle 08 and Bundle 09 verbatim benchmark scripts byte-for-byte
+# untouched so their SHA-256 digests match receipt.script_sha256 and CUDA_SRC.
 extend-exclude = [
     "08_colab_t4_e36_int8_unified_ptx_32k/scripts/e36_validated_vs_e35_and_fp16_32k.py",
+    "09_colab_t4_fused_swiglu_qkv_e37_32k/scripts/e37_fused_swiglu_qkv_vs_e36_32k.py",
 ]
