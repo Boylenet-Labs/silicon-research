@@ -28,6 +28,7 @@ BUNDLES = [
     "08_colab_t4_e36_int8_unified_ptx_32k",
     "09_colab_t4_fused_swiglu_qkv_e37_32k",
     "10_colab_t4_fused_rmsnorm_64k_e38",
+    "11_colab_t4_signfwht_int4_kv_128k_e39",
 ]
 
 # Git-ignored tool caches: never committed, so never part of the public tree.
