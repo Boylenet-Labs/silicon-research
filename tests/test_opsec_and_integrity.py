@@ -25,6 +25,7 @@ BUNDLES = [
     "05_colab_t4_sm75_roofline_kv_specdec",
     "06_colab_t4_triton_int4_splitk_energy",
     "07_colab_t4_all_cuda_32k_dual_regime",
+    "08_colab_t4_e36_int8_unified_ptx_32k",
 ]
 
 # Git-ignored tool caches: never committed, so never part of the public tree.

@@ -1197,8 +1197,8 @@ def test_manifest_matches_receipts_and_analyzer(by_tag) -> None:
 
 def test_readme_catalogs_bundle07_without_dropping_earlier_bundles() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert opsec.BUNDLES[-1] == BUNDLE
-    assert len(opsec.BUNDLES) == 7
+    assert BUNDLE in opsec.BUNDLES
+    assert len(opsec.BUNDLES) >= 7
     for name in opsec.BUNDLES:
         assert f"](./{name}/)" in readme, name
     row = next(line for line in readme.splitlines() if line.startswith("| **07** |"))
