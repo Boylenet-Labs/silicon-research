@@ -1,0 +1,146 @@
+{
+  "schema": "boylenet.silicon.bundle_manifest.v1",
+  "bundle_id": "BUNDLE-20-CLOUD-T4-E51-E52-HETERO-SIGMA-PERP-V2-DISSECTION",
+  "title": "Cloud Tesla T4 (SM75) SILICON E51 + E52 Heterogeneous sigma_perp Allocation, V2-vs-V1 Dissection & Live 32L 768K Synthetic Residency",
+  "generated_utc": "2026-12-26T11:05:00Z",
+  "claim_status": "MEASURED_CLOUD_HARDWARE_WITH_SELF_VERIFYING_SHA256_RECEIPTS_HONEST_SPLIT_VERDICTS_AND_MANDATORY_DISCLOSURES",
+  "policy": {
+    "classification": "PUBLIC_REPRODUCIBILITY_BUNDLE",
+    "license": "Apache-2.0",
+    "redaction_status": "OPSEC_SCRUBBED_PUBLIC_RELEASE",
+    "hygiene_policy": "Zero RFC1918 LAN IPs, zero Tailscale CGNAT IPs, zero partial host octets, zero local home paths, zero personal usernames or handles, zero account IDs or credit balances, zero raw or reversible hardware serials, zero secrets.",
+    "selection_policy": "Both live cloud Tesla T4 receipts -- SILICON E51 (SILICON_E51_HETERO_SIGMA_PERP_K3V2_K1V1_SM75_T4, status: OK, simulation_only: false, total_wall_s: 534.31) and SILICON E52 (SILICON_E52_BYTE_ISO_K3V2_K1V2_V2_DISSECTION_SM75_T4, status: OK, simulation_only: false, total_wall_s: 655.23) -- are bundled 100% byte-identical verbatim with zero OPSEC redactions required and canonical compact-ASCII receipt_sha256 self-seals verified. E51 validates 25/25 PTXAS and 25/25 runtime zero-spill sm_75 kernels and establishes an honest split dual-mechanism verdict (CONFIRMED 48 B/kv NIAH breakthrough 44/48 vs byte-iso bottom25 37/48, p=0.015625; FALSIFIED WikiText-2 PPL parity vs 68 B/kv uniform_k2v2, 0/8 wins on both models; live 32L 768K 13,878.19 / 15,360.0 MiB NVML). E52 validates 30/30 PTXAS and 30/30 runtime zero-spill sm_75 kernels, confirms V1->V2 closes 41.24% of pooled N=16 NLL gap and 46.15% of pooled N=48 NIAH gap, hits 48/48 NIAH on all three sigma_perp-guided hetero arms, HONESTLY FALSIFIES exact-68 B/kv hetero PPL superiority (3/16 and 0/16 wins vs uniform_k2v2) and 512K ABCCBA latency parity (uniform_k2v2 faster by 2.7%-9.9%), and fits live 32L 768K 52 B/kv uniform_k1v2_cn_g90 (14,638.19 / 15,360.0 MiB NVML). Generator scripts are unbundled and pinned by SHA-256 and AST CUDA_SRC SHA-256. Validator policy enforces 0.0 W fleet watt credit, 0.0 W speculative watt credit, and live_gpu_activation=false."
+  },
+  "cross_references": {
+    "hardware_ceiling_bundle": "../05_colab_t4_sm75_roofline_kv_specdec/BUNDLE_MANIFEST.json",
+    "e50_k1v1_cn_1m_predecessor_bundle": "../19_colab_t4_k1v1_cn_1m_sm75_e50/BUNDLE_MANIFEST.json",
+    "top37p5_exact_bytes_disclosure": "In E51, hetero_top37p5_k3v2 uses integer rounded layer counts (10/28 on Qwen2.5-1.5B, 14/36 on Qwen2.5-3B), giving exact 53.14 B/kv (53.1429) on 28L and 54.67 B/kv (54.6667) on 36L vs the nominal ~54B summary key name ppl_hetero_top37p5_54b.",
+    "wilcoxon_vs_bootstrap_disclosure": "In E52, Qwen2.5-3B hetero_25_50_25_top vs uniform_k2v2 (N=8, 2/8 wins) has exact two-sided Wilcoxon p_wilc=0.05469 (> 0.05 on N=8 alone; exact sign p_sign=0.28906) vs paired bootstrap p_boot=0.001 (CI95=[+0.00861, +0.03673], excluding zero). The receipt verdict field (B_BETTER) is defined by the bootstrap CI95 excluding zero. Pooled N=16 (3/16 wins) yields exact Wilcoxon p_wilc=0.00131 (p_sign=0.02127, p_boot=0.0).",
+    "niah_depth_grid_difference_disclosure": "E51 and E52 both run 24 NIAH trials per model (48 combined) inside cold_span=[4, 4031], but use different depth grids: E51 uses 4 interior depths [15,40,65,85]% x 6 seeds (needle span [648, 3457], where k1v1_cn_g90 scores 27/48 = 56.25%), whereas E52 uses 6 depths including extremes [5,23,41,59,77,95]% x 4 seeds (needle span [251, 3854], where uniform_k1v1_cn_g90 scores 21/48 = 43.75%).",
+    "excluded_embeddings_disclosure": "All Suite 3 live 32-layer runs are labeled live_32l_synthetic_residency (synthetic W4 weights and GPU-filled KV, omitting RoPE/MLP execution) and exclude 2,004.0 MiB of untied FP16 embed_tokens (1,002.0 MiB) + lm_head (1,002.0 MiB). Projected full-model FP16-embedding VRAM is 15,882.2 MiB (E51 768K), 15,362.2 MiB (E52 512K), and 16,642.2 MiB (E52 768K) -- all exceeding the 15,360.0 MiB T4 ceiling, requiring W4 embeddings (~532 MiB) or CPU lookup.",
+    "power_and_provenance_disclosure": "Power (W) and temperature readings come from NVIDIA board sensors on a 70.0 W Tesla T4, NOT external AC wall-meter instrumentation. Validator policy enforces 0.0 W fleet watt credit, 0.0 W speculative watt credit, and live_gpu_activation: false. Real-LLM eval covers 64 layers across two Qwen2.5 D=128 models at 4K context (not 768K real-LLM task accuracy)."
+  },
+  "hardware_and_software": {
+    "gpu": "NVIDIA Tesla T4 (Turing SM 7.5, 40 SMs, 15,360.0 MiB total VRAM, 70.0 W enforced board power cap)",
+    "driver": "580.82.07",
+    "cuda_runtime": "13.0",
+    "nvcc_version": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "torch": "2.14.1+cu130",
+    "python": "3.13.18",
+    "dataset_id": "Salesforce/wikitext",
+    "dataset_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "dataset_sha": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dataset_text_sha256": "430983e5a711fbc4c6576edffecacf47ff23d58f62f3923d2386d798e0a794c9",
+    "models": [
+      {
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision_sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "num_parameters": 1543714304,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "head_dim": 128
+      },
+      {
+        "model_id": "Qwen/Qwen2.5-3B-Instruct",
+        "revision_sha": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "num_parameters": 3085938688,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 2,
+        "head_dim": 128
+      }
+    ],
+    "provenance": "MEASURED_CLOUD_COLAB_HARDWARE"
+  },
+  "raw_receipts": [
+    {
+      "filename": "e51_hetero_sigma_perp_k3v2_k1v1_sm75_t4_receipt.json",
+      "bundled_path": "receipts/e51_hetero_sigma_perp_k3v2_k1v1_sm75_t4_receipt.json",
+      "bytes": 123791,
+      "sha256": "9752d4ef106c83847836a81917f13763f723803501efe07d83768a7a19565669",
+      "original_verbatim_file_sha256": "9752d4ef106c83847836a81917f13763f723803501efe07d83768a7a19565669",
+      "original_verbatim_bytes": 123791,
+      "embedded_receipt_sha256": "19b14023edb4751bf50e961413bccd254d672a10d373f571a5ba2b520ca89e11",
+      "embedded_digest_mode": "canonical_compact_ascii_json",
+      "recorded_script_sha256": "45f5a4045e693409950fa292eb5965e5ce2ab6fbfc19d3a08513294cccdf4273",
+      "recorded_receipt_script_sha256": "1e27f1e494eede773ca45a6d1cbd660ed41fe98010557b4f06d0ec2b3585f061",
+      "recorded_script_sha256_source": "cuda_src_fallback",
+      "recorded_cuda_source_sha256": "1e27f1e494eede773ca45a6d1cbd660ed41fe98010557b4f06d0ec2b3585f061",
+      "redacted_fields": [],
+      "public_release_changes": "None; receipt is 100% byte-identical verbatim to the live Tesla T4 capture (0 OPSEC pattern hits). Unbundled generator script executed over stdin (script_sha256_source=cuda_src_fallback).",
+      "role": "e51_hetero_sigma_perp_k3v2_k1v1_768k_suites_1_to_3_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "timestamp_utc": "2026-12-26T00:09:53Z",
+      "total_wall_s": 534.31
+    },
+    {
+      "filename": "e52_byte_iso_k3v2_k1v2_v2_dissection_sm75_t4_receipt.json",
+      "bundled_path": "receipts/e52_byte_iso_k3v2_k1v2_v2_dissection_sm75_t4_receipt.json",
+      "bytes": 271349,
+      "sha256": "08f8d91e0834e93b0ef73da2a453afdc9005505759c8e66fb3286760ec57ac97",
+      "original_verbatim_file_sha256": "08f8d91e0834e93b0ef73da2a453afdc9005505759c8e66fb3286760ec57ac97",
+      "original_verbatim_bytes": 271349,
+      "embedded_receipt_sha256": "b315c44b290465ccf5c06bc8297eec2dbb36971cf1e8027080d00395370f2b91",
+      "embedded_digest_mode": "canonical_compact_ascii_json",
+      "recorded_script_sha256": "586ffb0dff7b9deead20d4691fcc2309aa105cbc3630058c4f27656790009a25",
+      "recorded_receipt_script_sha256": "586ffb0dff7b9deead20d4691fcc2309aa105cbc3630058c4f27656790009a25",
+      "recorded_script_sha256_source": "ipython_linecache_marker",
+      "recorded_cuda_source_sha256": "fb6b4dd8a46b9bbd3a84e1ace0f24995b27ba9ff5d6c82d2d56d37b6035a8aa1",
+      "redacted_fields": [],
+      "public_release_changes": "None; receipt is 100% byte-identical verbatim to the live Tesla T4 capture (0 OPSEC pattern hits).",
+      "role": "e52_byte_iso_k3v2_k1v2_v2_dissection_suites_1_to_3_receipt",
+      "evidence_class": "MEASURED_CLOUD_COLAB_HARDWARE",
+      "timestamp_utc": "2026-12-26T00:42:56Z",
+      "total_wall_s": 655.23
+    }
+  ],
+  "readme_document": {
+    "filename": "README.md",
+    "bundled_path": "README.md",
+    "bytes": 13618,
+    "sha256": "9c534112f8396eab766a3d37285108da38e6d76f61030de16d22a2982f8f77b6"
+  },
+  "companion_analyzer": {
+    "filename": "e51_e52_hetero_v2_dissection_validator.py",
+    "repo_relative_path": "src/silicon_research/e51_e52_hetero_v2_dissection_validator.py",
+    "bytes": 385725,
+    "sha256": "6b6b0acf0f163b61313c1dfab517a3c7fe9e65aa624d683f5c582c2e003b9126",
+    "role": "pure_stdlib_zero_assert_paired_e51_e52_validator",
+    "evidence_class": "OFFLINE_VALIDATOR",
+    "test_suite": "tests/test_bundle20_e51_e52_validator.py",
+    "test_suite_bytes": 57195,
+    "test_suite_sha256": "4b81bb98f25ed28353bb4fcde39f2591cd62eef16131e9eb3f17fa8c7c0cbfdc",
+    "notes": "Pure stdlib, pure ASCII, mypy --strict clean, zero bare assert statements (python3 -B -O safe), recursively immutable globals, structural OPSEC regex scanner (zero private literals), default rel_tol=0.0, exact order-statistic timing polytope in E51 S1/S3 and E52 S1 (including n==2 p95==min<=med<=max), exact p95_ms recomputation from raw iter_ms in E52 S3 (0.00e+00 residual), zero CI slack with exact support/1-in-5000 grid/unanimous-sign/CI-vs-p locks across E51 and E52 (per-method, per-model, and pooled N=16), unchained derivations, overflow-safe math.exp, fp16_ref locks, exact 100*k/2048 top-1 grid, cross-receipt consistency check between E51 and E52, full _verify_report_seal schema, hardware_start/hardware_end, and PASS-gate closure (both paired and single schemas) across render_summary/render_markdown/write_report/validate_bundle_manifest, strict O(n) zero-regex NFKC + Unicode-aware prose normalizer, strict root SHA256SUMS.txt verification, and embedded CLI with unconditional self-clobber/hardlink guard and two-phase atomic staged dual-output commit & backup-preserving rollback before stdout."
+  },
+  "headline_verified_metrics": {
+    "status": "OK",
+    "fleet_watt_credit_w": 0.0,
+    "speculative_watt_credit_w": 0.0,
+    "e51_ptxas_zero_spill_kernels": 25,
+    "e51_runtime_zero_local_mem_kernels": 25,
+    "e51_niah_combined_top25": 44,
+    "e51_niah_combined_bottom25": 37,
+    "e51_niah_combined_cn_g90": 27,
+    "e51_suite3_post_alloc_nvml_used_mib": 13878.19,
+    "e51_suite3_m1_live_tok_s": 6.4344,
+    "e51_suite3_m16_live_tok_s": 50.5123,
+    "e52_ptxas_zero_spill_kernels": 30,
+    "e52_runtime_zero_local_mem_kernels": 30,
+    "e52_pooled_v2_nll_share_pct": 41.24,
+    "e52_pooled_v2_niah_share_pct": 46.15,
+    "e52_niah_combined_k1v1_cn_g90": 21,
+    "e52_niah_combined_hetero_25_50_25_top": 48,
+    "e52_niah_combined_hetero_50_50_top": 48,
+    "e52_niah_combined_hetero_64b": 48,
+    "e52_suite3b_post_alloc_nvml_used_mib": 14638.19,
+    "e52_suite3b_m1_live_tok_s": 6.5757,
+    "e52_suite3b_m16sp_live_tok_s": 48.594,
+    "total_real_layers": 64,
+    "excluded_fp16_embeddings_mib": 2004.0
+  },
+  "bundle_documents": [
+    "BUNDLE_MANIFEST.json",
+    "README.md"
+  ]
+}
